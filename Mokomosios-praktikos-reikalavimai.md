@@ -44,7 +44,7 @@ Mokomosios praktikos vertinimas: po gynimo.
 
 Su viršeliu, turiniu, literatūros sąrašu apie 20 puslapių (17 — 25 psl.).
 
-# Atsiskaitymo tvarka
+## Atsiskaitymo tvarka
 
 - Praktikos metu ir jai pasibaigus rengiama praktikos ataskaita (pagal šabloną).
 - Ataskaita pateikiama Fakulteto praktikos vadovui.
