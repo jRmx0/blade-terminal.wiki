@@ -12,7 +12,8 @@ Pasiruošimas tolimesnėms studijoms, baigiamojo darbo rengimui.
 
 ## Praktikos turinys
 
-Mokomojoje praktikoje pagrindinis dėmesys skiriamas **teorinėms žinioms, analitiniams, projektavimo gebėjimams**.
+> [!IMPORTANT]
+> Mokomojoje praktikoje pagrindinis dėmesys skiriamas **teorinėms žinioms, analitiniams, projektavimo gebėjimams**.
 
 **Teorinė apžvalginė, analitinė, palyginamoji** dalis turėtų dominuoti darbo ataskaitoje.
 
