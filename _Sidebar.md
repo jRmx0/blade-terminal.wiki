@@ -1,16 +1,16 @@
-## Bendra
-
 * **[Home](https://github.com/jRmx0/Blade/wiki/Home)**
 
 
-## Mokomoji praktika
+* Mokomoji praktika
 
-* **[Mokomosios praktikos reikalavimai](https://github.com/jRmx0/Blade/wiki/Mokomosios-praktikos-reikalavimai)**
+  * **[Reikalavimai](https://github.com/jRmx0/Blade/wiki/Mokomosios-praktikos-reikalavimai)**
 
-## Profesinė praktika
 
-* **[Profesinės praktikos reikalavimai](https://github.com/jRmx0/Blade/wiki/Profesin%C4%97s-praktikos-reikalavimai)**
+* Profesinė praktika
 
-## Bakalaurinis darbas
+  * **[Reikalavimai](https://github.com/jRmx0/Blade/wiki/Profesin%C4%97s-praktikos-reikalavimai)**
 
-* **[Bakalaurinio darbo reikalavimai](https://github.com/jRmx0/Blade/wiki/Bakalaurinio-darbo-reikalavimai)**
+
+* Bakalaurinis darbas
+
+  * **[Reikalavimai](https://github.com/jRmx0/Blade/wiki/Bakalaurinio-darbo-reikalavimai)**
