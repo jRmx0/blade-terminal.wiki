@@ -1,4 +1,4 @@
-* **[Home](https://github.com/jRmx0/Blade/wiki/Home)**
+  * [[Introduction|Home]]
 * Mokomoji praktika
   * **[Reikalavimai](https://github.com/jRmx0/Blade/wiki/Mokomosios-praktikos-reikalavimai)**
 * Profesinė praktika
