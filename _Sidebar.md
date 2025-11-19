@@ -1,7 +1,7 @@
-  * [[Introduction|Home]]
-* Mokomoji praktika
-  * **[Reikalavimai](https://github.com/jRmx0/Blade/wiki/Mokomosios-praktikos-reikalavimai)**
-* Profesinė praktika
-  * **[Reikalavimai](https://github.com/jRmx0/Blade/wiki/Profesin%C4%97s-praktikos-reikalavimai)**
-* Bakalaurinis darbas
-  * **[Reikalavimai](https://github.com/jRmx0/Blade/wiki/Bakalaurinio-darbo-reikalavimai)**
+  * [[Įvadas|Home]]
+  * Mokomoji praktika
+    * [[Reikalavimai|Mokomosios praktikos reikalavimai]]
+  * Profesinė praktika
+    * [[Reikalavimai|Profesinės praktikos reikalavimai]]
+  * Bakalaurinis darbas
+    * [[Reikalavimai]|Bakalaurinio darbo reikalavimai]]
