@@ -1,4 +1,4 @@
-  * [[Įvadas|Home]]
+  * [[Įvadas|Įvadas]]
   * Mokomoji praktika
     * [[Reikalavimai|Mokomosios praktikos reikalavimai]]
   * Profesinė praktika
