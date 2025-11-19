@@ -1,5 +1,7 @@
 # Mokomoji praktika
 
+---
+
 ## Tikslai
 
 Dalyko Mokomosios praktikos tikslas - siekiama, kad studentai susipažintų su praktine veikla praktikos institucijoje, turėtų visas sąlygas teorinėms ir praktinėms žinioms gilinti ir trūkstamiems gebėjimams formuoti.
@@ -9,6 +11,8 @@ Mokomąja praktika siekiama įgyti žinių ir gebėjimų tolimesnėms studijoms,
 Mokomosios praktikos metu atliekama analizė, projektavimas, apžvalga, informacijos šaltinių lyginimas, vertinimas, išrinkimas, sintetinimas, apibendrinimas, generalizavimas. 
 
 Pasiruošimas tolimesnėms studijoms, baigiamojo darbo rengimui.
+
+---
 
 ## Praktikos turinys
 
@@ -23,6 +27,8 @@ Ataskaitoje pateikti kokia, kaip suprojektuota sistema, kokia architektūra pasi
 
 Įgyvendinimo rezultatai neakcentuojami, galimi paminėti.
 
+---
+
 ## Pavyzdžiai
 
 Praktikos darbo ataskaitos (hipotetiniai) pavyzdžiai:
@@ -30,6 +36,8 @@ Praktikos darbo ataskaitos (hipotetiniai) pavyzdžiai:
 palyginimas (pvz. galimi sąsajų tipai, palaikomos bibliotekos, palaikomos sistemos, atnaujinimo intensyvumas, kodo apimtys — dalykinis palyginimas), naudotojų ir funkcionalumo analizė (pvz. koks esamas funkcionalumas, koks siekiamas, kokie esminiai skirtumai, kas persidengia, reikalingos, nereikalingos dalys), įgyvendinimo analizė, įgyvendinimas.
 - Įgyvendinti algoritmą X: alternatyvių algoritmų apžvalga ir palyginimas, įgyvendinamojo algoritmo
 privalumai ir trūkumai, galimi algoritmo X įgyvendinimai, įgyvendinimas.
+
+---
 
 ## Terminai
 
@@ -41,9 +49,13 @@ Praktikos rezultatų gynimas: sausio 20-22 d.
 
 Mokomosios praktikos vertinimas: po gynimo.
 
+---
+
 ## Ataskaitos apimtis
 
 Su viršeliu, turiniu, literatūros sąrašu apie 20 puslapių (17 — 25 psl.).
+
+---
 
 ## Atsiskaitymo tvarka
 
