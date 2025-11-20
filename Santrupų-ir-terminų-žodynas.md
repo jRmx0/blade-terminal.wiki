@@ -1,0 +1,1 @@
+ZPKP (_zonos padengimo kelio planavimas_) — robotikos ir automatizacijos metodas, skirtas nustatyti kelią, kuriuo robotas ar transporto priemonė galėtų visiškai padengti nustatytą zoną.
