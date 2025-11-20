@@ -13,4 +13,4 @@
 6. Internetinės sąsajos testavimas.
 7. Dokumentacijos parengimas.
 
-[A link to that custom anchor](#Santrupų-ir-terminų-žodynas#my-custom-anchor-point)
+[A link to that custom anchor](Santrupų-ir-terminų-žodynas#my-custom-anchor-point)
