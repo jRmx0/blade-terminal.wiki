@@ -4,7 +4,7 @@ Dokumentų ir žinių saugykla, skirta rengti paskutinio kurso akademinius darbu
 
 Žemiau pateiktoje lentelėje nurodyti, keliami darbų tikslai. Platesnė informacija aprašyta kiekvieno darbo reikalavimų skiltyje. 
 
-| Darbas              | Tikslas |
+| Darbas              | Tikslas                          |
 | ------------------- | -------------------------------- |
 | Mokomoji praktika   | Akademinė analizė, projektavimas |
 | Profesinė praktika  | Praktinių įgūdžių pritaikymas    |
