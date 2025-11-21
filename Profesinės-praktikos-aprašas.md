@@ -6,8 +6,9 @@ Zonos su statinėmis kliūtimis padengimo kelio planavimas.
 
 ## Uždaviniai
 1. [ZPKP](Santrupų-ir-terminų-žodynas#zpkp) algoritmų analizė ir vieno algoritmo pasirinkimas.
-2. ZPKP algoritmo realizavimas.
-3. ZPKP algoritmo testavimas simuliacinėje aplinkoje.
-4. ZPKP algoritmo pritaikymas ESP32 mikrovaldikliui.
-5. Skaičiavimo pajėgumų testavimas.
-6. Parengti dokumentaciją.
+2. ZPKP algoritmo: 
+   1. Realizavimas.
+   2. Testavimas simuliacinėje aplinkoje.
+   3. Pritaikymas ESP32 mikrovaldikliui.
+3. Skaičiavimo pajėgumų testavimas.
+4. Parengti dokumentaciją.
