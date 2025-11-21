@@ -7,8 +7,9 @@
 ## Uždaviniai
 1. Egzistuojančių [ZPKP](Santrupų-ir-terminų-žodynas#zpkp) algoritmų analizė. (Vieno algoritmo pasirinkimas, analizė)
 2. Funkcinių ir nefunkcinių reikalavimų identifikavimas. (Kokia reikalinga simuliacijos įvestis, išvestis? Kokie vartotojo veiksmai?)
-3. Internetinės sąsajos dizaino kūrimas. 
-4. Internetinės sąsajos projektavimas.
-5. Internetinės sąsajos programavimas. 
-6. Internetinės sąsajos testavimas.
+3. Internetinės sąsajos:
+   1. Dizaino kūrimas. 
+   2. Projektavimas.
+   3. Programavimas. 
+   4. Testavimas.
 7. Dokumentacijos parengimas.
