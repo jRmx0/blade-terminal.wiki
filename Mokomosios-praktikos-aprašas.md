@@ -12,4 +12,4 @@
    2. Projektavimas.
    3. Programavimas. 
    4. Testavimas.
-7. Dokumentacijos parengimas.
+4. Dokumentacijos parengimas.
