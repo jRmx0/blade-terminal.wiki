@@ -2,6 +2,8 @@
   * Mokomoji praktika
     * [[Reikalavimai|Mokomosios praktikos reikalavimai]]
     * [[Aprašas|Mokomosios praktikos aprašas]]
+    * [[Ataskaita|Mokomosios praktikos ataskaita]]
+      * [[Įvadas|Mokomosios praktikos ataskaita#Įvadas]]  
   * Profesinė praktika
     * [[Reikalavimai|Profesinės praktikos reikalavimai]]
     * [[Aprašas|Profesinės praktikos aprašas]]
