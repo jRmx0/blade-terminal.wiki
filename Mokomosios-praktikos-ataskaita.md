@@ -22,19 +22,34 @@ Praktikos uždaviniai:
 
 ## ANALITINĖ DALIS
 
-Mokomosios praktikos atlikimo metu siekiama sukurti simuliacinę aplinką skirtą tirti bei testuoti zonos padengimo kelio planavimo (angl. Coverage Path Planning) algoritmus. Zonos padengimo kelio planavimo (toliau — ZPKP) algoritmų tikslas — nustatyti kelio trajektoriją, kurią robotas sekdamas padengtų visą darbinę aplinką (angl. area of interest), vengdamas kliūčių. Su šia užduotimi susiduria daug robotikos sistemų [11], tokių kaip valymo [1], [2], žolės pjovimo [3], konstrukcijų inspektavimo [4], [5], žemės ūkio [6], [7], stebėjimo [8], įskaitant tyrinėjimą, žemėlapių braižymą, paiešką ir gelbėjimą [9], [10].
+Mokomosios praktikos atlikimo metu siekiama sukurti simuliacinę aplinką skirtą tirti bei testuoti zonos padengimo kelio planavimo (angl. Coverage Path Planning) algoritmus. Zonos padengimo kelio planavimo (toliau — ZPKP) algoritmų tikslas — nustatyti maršrutą, kurį robotas sekdamas padengtų visą tikslinę sritį (angl. area of interest), vengdamas kliūčių. Ši užduotis yra esminė daugelyje robotikos taikymų [11], tokių kaip valymo [1], žolės pjovimo [3], konstrukcijų inspektavimo [4], žemės ūkio [6], stebėjimo [8], įskaitant tyrinėjimą, žemėlapių braižymą, paiešką ir gelbėjimą [9].
 
+Viename iš ankstyviausių darbų apie ZPKP [13], buvo apibrėžti reikalavimai, kuriuos robotas turi įvykdyti, kad galėtų atlikti padengimo užduotį. Šie reikalavimai buvo aprašyti dvimačiai aplinkai, bet tie patys kriterijai taikomi ir kitiems padengimo scenarijams:
+1. Robotas turi judėti per visus taškus tikslinėje srityje, visiškai ją padengdamas.
+2. Robotas turi padengti regioną be persidengiančių maršrutų.
+3. Reikalinga nunutrūkstama ir nuosekli operacija be jokio maršuto pasikartojimo.
+4. Robotas turi išvengti visų kliučių.
+5. Turi būti naudojamos paprastos judėjimo trajektorijos (pvz., tiesios linijos ar apskritimai), kad būtų paprastesnis roboto valdymas.
+6. Esamomis sąlygomis, pageidaujamas „optimalus“ maršrutas.
+Tačiau, nevisada įmanoma tenkinti visas šias sąlygas sudėtingose aplinkose. Todėl kartais tenka taikyti prioritetinį vertinimą.
 
+ZPKP algoritmus galima klasifikuoti kaip heuristinius arba klasikinius, priklausomai nuo to, ar yra garantuojamas visiškas tikslinės srities padengimas. Nepriklausomai nuo to, algoritmai gali būti klasifikuojami kaip neprisitaikantys (angl. off-line) arba prisitaikantys (angl. on-line). Šią klasifikaciją iš pradžių pasiūlė Choset [14]. Neprisitaikantys algoritmai remiasi tik stacionaria informacija, o aplinka laikoma iš anksto žinoma. Tačiau prielaida, kad aplinka visiškai žinoma iš anksto, daugelyje scenarijų gali būti nerealistiška. Tuo tarpu prisitaikantys algoritmai nesiremia išankstinėmis žiniomis apie aprėpiamą aplinką ir naudoja realaus laiko jutiklių matavimus, kad padengtų tikslinę sritį. Todėl šie algoritmai dar vadinami jutikliais pagrįstais padengimo algoritmais (angl. sensor-based coverage algoritghms).
 
+Vieni iš pirmųjų darbų, susijusių su darbinės zonos padengimu [12], naudojo maršrutą, kuris būdavo iš anksto užprogramuojamas robote, nenaudojant algoritmo, kuris sugeneruotų padengimo kelią, bet įrašomas „rankiniu būdu“. Tam, kad būtų palengvintas kelio „generavimas“, buvo naudojami maršruto šablonai su pasikartojančia trajektorija, tačiau jie nebuvo tinkami tais atvejais, kai darbinis plotas turėjo kliūčių, kurių reikėdavo vengti. 
 
+Kitas paprastas būdas — atsitiktinis maršrutas. Tam tikrais atvejais, tai gali būti tinkamas problemos sprendimo būdas. Jei grindys ilgą laiką valomos atsitiktine tvarka, jos turėtų būti švarios. Privalumas tas, kad tokios sistemos įgyvendinimas nėra sudėtingas, nereikia sudėtingų lokalizacijos jutiklių ir brangių skaičiavimo resursų. Tačiau dengiant dideles teritorijas, ypač povandenines ar oro, elektros energijos ir laiko sąnaudos būtų per didelės.
 
- 
-
-
+Vis dėlto, didžiojoje dalyje ZPKP algoritmų, naudojama dekompozicija — tikslinės srities skaidymas į posritis (angl. cells), kurias lengva padengti naudojant paprastas judėjimo trajektorijas. Turint atskiras posritis, lieka išspręsti keliaujančio pirklio uždavinį, kad būtų aplankytos visos posritys.
 
 ### Klasikiniai algoritmai
 
+
+
+
+
 #### Trapecinė dekompozicija
+
+
 
 #### Bustrofedono ląstelių skaidymas
 
@@ -72,3 +87,11 @@ Mokomosios praktikos atlikimo metu siekiama sukurti simuliacinę aplinką skirt�
 [10] E. Galceran and M. Carreras, Efficient seabed coverage path planning for ASVs and AUVs, in Proc. IEEE/RSJ Int. Conf. Intell. Robots Syst., Vilamoura, Portugal, Oct. 2012, pp. 8893.
 
 [11] Tan, C. S., Mohd-Mokhtar, R., & Arshad, M. R. (2021). A comprehensive review of coverage path planning in robotics using classical and heuristic algorithms. IEEE Access, 9, 119310-119342.
+
+[12] J. Colegrave and A. Branch. A Case Study of Autonomous Household Vacuum Cleaner. In AIAA/NASA CIRFFSS, 1994.
+
+[13] Z.L.Cao,Y.Huang,E.L.Hall Region filling operations with random obstacle avoidance formobile robotics, Journal of Robotic Systems 5 (2) (1988) 87–102.
+
+[14] H. Choset, Coverage for robotics—a survey of recent results, Annals of Mathematics and Artificial Intelligence 31 (2001)113–126.
+
+[15] J. Palacin, T. Palleja, I. Valganon, R. Pernia, J. Roca,Measuring coverage performances of a floor cleaning mobile robot using a vision system, in: Proceedings of the 2005 IEEE International Conferenceon, Robotics and Automation, 2005. ICRA 2005. 2005,pp.4236–4241.
