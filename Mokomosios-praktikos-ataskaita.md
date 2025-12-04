@@ -47,7 +47,7 @@ Klasikiniai tikslūs sritinės dekompozicijos metodai (angl. Classical exact cel
 
 <a id="fig1"></a>
 <div align="center">
-  <img src="https://raw.githubusercontent.com/wiki/jRmx0/Blade/Figs/Fig-1-Boustrophedon-Path.png" height="250">
+  <img src="https://raw.githubusercontent.com/wiki/jRmx0/Blade/Figs/Fig-1-Boustrophedon-Path.png" height="200">
   <br>
   <b>Pav. 1.</b> Bustrofedono kelias [102].
 </div>
@@ -72,14 +72,14 @@ Trapecinės dekompozicijos metodas remiasi tuo, kad vertikali linija, vadinama p
 
 <a id="fig3"></a>
 <div align="center">
-  <img src="https://raw.githubusercontent.com/wiki/jRmx0/Blade/Figs/Fig-3-In-Event.png" height="250">
+  <img src="https://raw.githubusercontent.com/wiki/jRmx0/Blade/Figs/Fig-3-In-Event.png" height="200">
   <br>
   <b>Pav. 3.</b> IN įvykis [102].
 </div>
 
 <a id="fig4"></a>
 <div align="center">
-  <img src="https://raw.githubusercontent.com/wiki/jRmx0/Blade/Figs/Fig-4-Out-Event.png" height="250">
+  <img src="https://raw.githubusercontent.com/wiki/jRmx0/Blade/Figs/Fig-4-Out-Event.png" height="200">
   <br>
   <b>Pav. 4.</b> OUT įvykis [102].
 </div>
@@ -88,14 +88,14 @@ Trapecinės dekompozicijos metodui būdinga tai, kad dėl pilno aprėpties užti
 
 <a id="fig5"></a>
 <div align="center">
-  <img src="https://raw.githubusercontent.com/wiki/jRmx0/Blade/Figs/Fig-5-Fewer-cells-is-better.png" height="250">
+  <img src="https://raw.githubusercontent.com/wiki/jRmx0/Blade/Figs/Fig-5-Fewer-cells-is-better.png" height="200">
   <br>
   <b>Pav. 5.</b> Mažiau ląstelių yra geriau [102].
 </div>
 
 <a id="fig6"></a>
 <div align="center">
-  <img src="https://raw.githubusercontent.com/wiki/jRmx0/Blade/Figs/Fig-6-Trapezoidal-decomposition.png" height="250">
+  <img src="https://raw.githubusercontent.com/wiki/jRmx0/Blade/Figs/Fig-6-Trapezoidal-decomposition.png" height="200">
   <br>
   <b>Pav. 6.</b> Trapecinė dekompozicija [102].
 </div>
@@ -106,21 +106,21 @@ Bustrofedono ląstelinė dekompozicija yra trapecinės dekompozicijos patobulini
 
 <a id="fig7"></a>
 <div align="center">
-  <img src="https://raw.githubusercontent.com/wiki/jRmx0/Blade/Figs/Fig-7-Boustrophedon-decomposition.png" height="250">
+  <img src="https://raw.githubusercontent.com/wiki/jRmx0/Blade/Figs/Fig-7-Boustrophedon-decomposition.png" height="200">
   <br>
   <b>Pav. 7.</b> Bustrefedono dekompozicija [102].
 </div>
 
-Užuot naudojus poligonų struktūrą IN ir OUT įvykiams nustatyti, šiame metode remiamasi pjūvio (angl. slice) jungiamumo pokyčiais, kuriais nustatomas įvykis (angl. event). Toks įvykis paprastai vadinamas kritiniu tašku (angl. critical point), ir jis taikomas įvairiose maršruto planavimo metodikose. Naudodamas kritinius taškus robotas gali atlikti zonos padengimą ir kreivose,diskretizuotose aplinkose [(8 pav.)]().
+Užuot naudojus poligonų struktūrą IN ir OUT įvykiams nustatyti, šiame metode remiamasi pjūvio (angl. slice) jungiamumo pokyčiais, kuriais nustatomas įvykis (angl. event). Toks įvykis paprastai vadinamas kritiniu tašku (angl. critical point), ir jis taikomas įvairiose maršruto planavimo metodikose. Naudodamas kritinius taškus robotas gali atlikti zonos padengimą ir kreivose, diskretizuotose aplinkose [(8 pav.)]().
 
 <a id="fig8"></a>
 <div align="center">
-  <img src="https://raw.githubusercontent.com/wiki/jRmx0/Blade/Figs/Fig-8-critical-points-are-points-where-the-connectivity-of-a-slice-changes-ie-they-are-events.png" height="250">
+  <img src="https://raw.githubusercontent.com/wiki/jRmx0/Blade/Figs/Fig-8-critical-points-are-points-where-the-connectivity-of-a-slice-changes-ie-they-are-events.png" height="200">
   <br>
   <b>Pav. 7.</b> Kritiniai taškai yra taškai, kuriuose pasikeičia pjūvio būsena, pvz. iš dviejų pjūvio atkarpų susijungia į vieną [102].
 </div>
 
-Šį metodą riboja tai, kad naudjama tik viena pjūvio kryptis. Kompleksiškose aplinkose vienos krypties pjūvis, būtų optimalus tik daliai ląstelių, todėl nukenčia bendras rezultatas. Kaip ir trapecinė dekompozicija, šis metodas daro prielaidą, jog kliūtys yra poligoninės, o aplinka iš anksto žinoma, todėl jis priskiriamas prie neprisitaikančių metodų.
+Šį metodą riboja tai, kad naudojama tik viena pjūvio kryptis. Kompleksiškose aplinkose vienos krypties pjūvis, būtų optimalus tik daliai ląstelių, todėl nukenčia bendras rezultatas. Kaip ir trapecinė dekompozicija, šis metodas daro prielaidą, jog kliūtys yra poligoninės, o aplinka iš anksto žinoma, todėl jis priskiriamas prie neprisitaikančių metodų.
 
 #### Iškiloji dekompozicija
 
