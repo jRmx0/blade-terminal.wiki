@@ -84,7 +84,7 @@ Trapecinės dekompozicijos metodas remiasi tuo, kad vertikali linija, vadinama p
   <b>Pav. 4.</b> OUT įvykis [102].
 </div>
 
-Trapecinės dekompozicijos metodui būdinga tai, kad dėl pilno aprėpties užtikrinimo robotui tenka atlikti daug perteklinių judesių pirmyn ir atgal. Kairėje 5 paveikslo pusėje matyti, jog robotui reikia atlikti dar vieną papildomą išilginį judesį, kad padengtų likusią trapecinės ląstelės dalį. Tokį judesį galima laikyti tam tikra „kaina“, leidžiančia garantuoti visos aplinkos išsamų padengimą. Jeigu poligoninės kliūtys ar apribota aplinka turi daug viršūnių, tarp kurių susidaro už robotą mažesni tarpai, tuomet sukuriama daug tarpusavyje nepersidengiančių ląstelių, tačiau roboto aprėptis vis tiek persidengia ir yra perteklinė. Kitas trapecinės dekompozicijos trūkumas yra tas, kad ši technika taikoma tik poligoninėms aplinkoms.
+Trapecinės dekompozicijos metodui būdinga tai, kad dėl pilno aprėpties užtikrinimo robotui tenka atlikti daug perteklinių judesių pirmyn ir atgal. Kairėje [5](#fig5) paveikslo pusėje matyti, jog robotui reikia atlikti dar vieną papildomą išilginį judesį, kad padengtų likusią trapecinės ląstelės dalį. Tokį judesį galima laikyti tam tikra „kaina“, leidžiančia garantuoti visos aplinkos išsamų padengimą. Jeigu poligoninės kliūtys ar apribota aplinka turi daug viršūnių, tarp kurių susidaro už robotą mažesni tarpai, tuomet sukuriama daug tarpusavyje nepersidengiančių ląstelių, tačiau roboto aprėptis vis tiek persidengia ir yra perteklinė. Kitas trapecinės dekompozicijos trūkumas yra tas, kad ši technika taikoma tik poligoninėms aplinkoms.
 
 <a id="fig5"></a>
 <div align="center">
@@ -93,7 +93,34 @@ Trapecinės dekompozicijos metodui būdinga tai, kad dėl pilno aprėpties užti
   <b>Pav. 5.</b> Mažiau ląstelių yra geriau [102].
 </div>
 
+<a id="fig6"></a>
+<div align="center">
+  <img src="https://raw.githubusercontent.com/wiki/jRmx0/Blade/Figs/Fig-6-Trapezoidal-decomposition.png" height="250">
+  <br>
+  <b>Pav. 6.</b> Trapecinė dekompozicija [102].
+</div>
+
 #### Bustrofedono dekompozicija
+
+Bustrofedono ląstelinė dekompozicija yra trapecinės dekompozicijos patobulinimas, sukurtas siekiant sumažinti perteklinių ilginio judesių skaičių. Visos ląstelės tarp IN ir OUT įvykių sujungiamos į vieną ląstelę. Palyginus trapecinę dekompoziciją [6](#fig6) paveiksle su Bustrofedono dekompozicija [7](#fig7) paveiksle, matyti kad Bastrofedono dekompozicija turi mažesnį ląstelių skaičių.
+
+<a id="fig7"></a>
+<div align="center">
+  <img src="https://raw.githubusercontent.com/wiki/jRmx0/Blade/Figs/Fig-7-Boustrophedon-decomposition.png" height="250">
+  <br>
+  <b>Pav. 7.</b> Bustrefedono dekompozicija [102].
+</div>
+
+Užuot naudojus poligonų struktūrą IN ir OUT įvykiams nustatyti, šiame metode remiamasi pjūvio (angl. slice) jungiamumo pokyčiais, kuriais nustatomas įvykis (angl. event). Toks įvykis paprastai vadinamas kritiniu tašku (angl. critical point), ir jis taikomas įvairiose maršruto planavimo metodikose. Naudodamas kritinius taškus robotas gali atlikti zonos padengimą ir kreivose,diskretizuotose aplinkose [(8 pav.)]().
+
+<a id="fig8"></a>
+<div align="center">
+  <img src="https://raw.githubusercontent.com/wiki/jRmx0/Blade/Figs/Fig-8-critical-points-are-points-where-the-connectivity-of-a-slice-changes-ie-they-are-events.png" height="250">
+  <br>
+  <b>Pav. 7.</b> Kritiniai taškai yra taškai, kuriuose pasikeičia pjūvio būsena, pvz. iš dviejų pjūvio atkarpų susijungia į vieną [102].
+</div>
+
+Šį metodą riboja tai, kad naudjama tik viena pjūvio kryptis. Kompleksiškose aplinkose vienos krypties pjūvis, būtų optimalus tik daliai ląstelių, todėl nukenčia bendras rezultatas. Kaip ir trapecinė dekompozicija, šis metodas daro prielaidą, jog kliūtys yra poligoninės, o aplinka iš anksto žinoma, todėl jis priskiriamas prie neprisitaikančių metodų.
 
 #### Iškiloji dekompozicija
 
