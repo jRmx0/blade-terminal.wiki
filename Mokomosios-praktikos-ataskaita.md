@@ -39,21 +39,24 @@ ZPKP algoritmus galima klasifikuoti kaip heuristinius arba klasikinius, priklaus
 
 Vieni iš pirmųjų darbų, susijusių su darbinės zonos padengimu [12], naudojo maršrutą, kuris būdavo iš anksto užprogramuojamas robote. Jame nebuvo naudojamas algoritmas, kuris sugeneruotų padengimo kelią — maršrutas buvo įrašomas „rankiniu būdu". Tam, kad būtų palengvintas kelio „generavimas", buvo naudojami maršruto šablonai su pasikartojančia trajektorija, tačiau jie nebuvo tinkami tais atvejais, kai darbinis plotas turėjo kliūčių, kurių reikėdavo vengti.
 
-Kitas paprastas būdas — atsitiktinis maršrutas. Tam tikrais atvejais tai gali būti tinkamas problemos sprendimo būdas. Jei grindys ilgą laiką valomos atsitiktine tvarka, jos turėtų būti švarios. Privalumas tas, kad tokios sistemos įgyvendinimas nėra sudėtingas — nereikia sudėtingų lokalizacijos jutiklių ir brangių skaičiavimo resursų. Tačiau dengiant dideles teritorijas, ypač povandenines ar oro, elektros energijos ir laiko sąnaudos būtų per didelės.
-
-Vis dėlto didžiojoje dalyje ZPKP algoritmų naudojama dekompozicija — tikslinės srities skaidymas į posritis (angl. *cells*), kurias lengva padengti naudojant paprastas judėjimo trajektorijas. Turint atskiras posritis, lieka išspręsti keliaujančio pirklio uždavinį, kad būtų aplankytos visos posritys.
+Kitas paprastas būdas — atsitiktinis maršrutas. Tam tikrais atvejais tai gali būti tinkamas problemos sprendimo būdas. Jei grindys ilgą laiką valomos atsitiktine tvarka, jos turėtų būti švarios. Privalumas tas, kad tokios sistemos įgyvendinimas nėra sudėtingas — nereikia sudėtingų lokalizacijos jutiklių ir brangių skaičiavimo resursų. Tačiau dengiant dideles teritorijas, ypač povandenines ar oro, elektros energijos ir laiko sąnaudos būtų per didelės. Todėl praktikoje dažniausiai taikomi labiau struktūruoti metodai, kurie leidžia sistemingai padengti visą aplinką.
 
 ### Klasikiniai algoritmai
 
-Klas
+Klasikiniai tikslūs sritinės dekompozicijos metodai (angl. Classical exact cellular decomposition methods) remiasi geometrine struktūra, kuri yra nesikertančių posričių visuma, sudaranti tikslinę sritį. Kiekviena posritis vadinama ląstele, o ląstelių sąjunga užpildo visą aplinką. Kiekvienoje ląstelėje padengimo maršrutą galima lengvai nustatyti, pavyzdžiui, paprastais judėjimais pirmyn ir atgal [(1 pav.)](), todėl padengimo maršruto planavimas sumažinamas iki judėjimo planavimo iš vienos ląstelės į kitą.
 
+Dvi ląstelės laikomos gretimomis (angl. adjacent), jei jos turi bendrą ribą. Gretimumo grafas (angl. adjacency graph) gali būti naudojamas ląstelinės dekompozicijos atvaizdavimui: grafo viršūnės žymi ląsteles, o briaunos – gretimumo ryšius tarp jų [(2 pav.)]().
+Tikslias ląstelines dekompozicijas galima sudaryti braukiant per erdvę tiesę (pvz., iš kairės į dešinę). Ląstelių ribos formuojamos tada, kai braukiančioji tiesė (angl. sweep line) susiduria su tam tikru įvykiu. Pavyzdžiui, įvykiu gali būti laikoma kliūties ar tikslinės srities viršūnė.
 
+Paprastai, algoritmai, paremti tikslios sritinės dekompozicjos metodais, padengimo maršrutą sugeneruoja per 2 žingsnius. Pirmiausia, tikslinė sritis suskaidoma į ląsteles ir dekompozicija išsaugoma kaip gretinumo grafas. Toliau, apskaičiuojama seka per gretinumo grafą, kuri aplanko kiekveiną grafo viršūnę tiksliai veiną kartą. Gauta seka nėra faktinis maršrutas, kiekvienai ląsteliai ir keliui tarp ląstelių yra generuojamas atskiras, kokretus maršrutas.
+
+Toliau bus aptariami skirtingi dekompozicijos metodai. Trapecinė dekompozicija (angl. Trapezoidal decomposition) ir Bustrofedono dekompozicija (angl. Boustrophedon decomposition), tai du puikiai žinomi neprisitaikantys ląstelinės dekompozicijos metodai, kurie padėjo pagrindus ZPKP uždavinio sprendime. Iškiloji dekompozicija (angl. Convex Decomposition), tai metodas, kurio neriboja braukimo tiesė, nes ląstelės skaidomas pagal vidinių kampų geometriją.
 
 #### Trapecinė dekompozicija
 
 
 
-#### Bustrofedono sritinis skaidymas
+#### Bustrofedono dekompozicija
 
 #### Iškiloji dekompozicija
 
