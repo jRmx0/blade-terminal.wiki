@@ -22,24 +22,26 @@ Praktikos uždaviniai:
 
 ## ANALITINĖ DALIS
 
-Mokomosios praktikos atlikimo metu siekiama sukurti simuliacinę aplinką skirtą tirti bei testuoti zonos padengimo kelio planavimo (angl. Coverage Path Planning) algoritmus. Zonos padengimo kelio planavimo (toliau — ZPKP) algoritmų tikslas — nustatyti maršrutą, kurį robotas sekdamas padengtų visą tikslinę sritį (angl. area of interest), vengdamas kliūčių. Ši užduotis yra esminė daugelyje robotikos taikymų [11], tokių kaip valymo [1], žolės pjovimo [3], konstrukcijų inspektavimo [4], žemės ūkio [6], stebėjimo [8], įskaitant tyrinėjimą, žemėlapių braižymą, paiešką ir gelbėjimą [9].
+Mokomosios praktikos metu siekiama sukurti simuliacinę aplinką, skirtą tirti bei testuoti zonos padengimo kelio planavimo (angl. *Coverage Path Planning*) algoritmus. Zonos padengimo kelio planavimo (toliau — ZPKP) algoritmų tikslas — nustatyti maršrutą, kurį robotas sekdamas padengtų visą tikslinę sritį (angl. *area of interest*), vengdamas kliūčių. Ši užduotis yra esminė daugelyje robotikos taikymų [11], tokių kaip valymas [1], žolės pjovimas [3], konstrukcijų inspektavimas [4], žemės ūkis [6], stebėjimas [8], įskaitant tyrinėjimą, žemėlapių braižymą, paiešką ir gelbėjimą [9].
 
-Viename iš ankstyviausių darbų apie ZPKP [13], buvo apibrėžti reikalavimai, kuriuos robotas turi įvykdyti, kad galėtų atlikti padengimo užduotį. Šie reikalavimai buvo aprašyti dvimačiai aplinkai, bet tie patys kriterijai taikomi ir kitiems padengimo scenarijams:
+Viename iš ankstyviausių darbų apie ZPKP [13] buvo apibrėžti reikalavimai, kuriuos robotas turi įvykdyti, kad galėtų atlikti padengimo užduotį. Šie reikalavimai buvo aprašyti dvimatei aplinkai, tačiau tie patys kriterijai taikomi ir kitiems padengimo scenarijams:
+
 1. Robotas turi judėti per visus taškus tikslinėje srityje, visiškai ją padengdamas.
 2. Robotas turi padengti regioną be persidengiančių maršrutų.
-3. Reikalinga nunutrūkstama ir nuosekli operacija be jokio maršuto pasikartojimo.
-4. Robotas turi išvengti visų kliučių.
+3. Reikalinga nepertraukiama ir nuosekli operacija be jokio maršruto pasikartojimo.
+4. Robotas turi išvengti visų kliūčių.
 5. Turi būti naudojamos paprastos judėjimo trajektorijos (pvz., tiesios linijos ar apskritimai), kad būtų paprastesnis roboto valdymas.
-6. Esamomis sąlygomis, pageidaujamas „optimalus“ maršrutas.
-Tačiau, nevisada įmanoma tenkinti visas šias sąlygas sudėtingose aplinkose. Todėl kartais tenka taikyti prioritetinį vertinimą.
+6. Esamomis sąlygomis pageidaujamas „optimalus" maršrutas.
 
-ZPKP algoritmus galima klasifikuoti kaip heuristinius arba klasikinius, priklausomai nuo to, ar yra garantuojamas visiškas tikslinės srities padengimas. Nepriklausomai nuo to, algoritmai gali būti klasifikuojami kaip neprisitaikantys (angl. off-line) arba prisitaikantys (angl. on-line). Šią klasifikaciją iš pradžių pasiūlė Choset [14]. Neprisitaikantys algoritmai remiasi tik stacionaria informacija, o aplinka laikoma iš anksto žinoma. Tačiau prielaida, kad aplinka visiškai žinoma iš anksto, daugelyje scenarijų gali būti nerealistiška. Tuo tarpu prisitaikantys algoritmai nesiremia išankstinėmis žiniomis apie aprėpiamą aplinką ir naudoja realaus laiko jutiklių matavimus, kad padengtų tikslinę sritį. Todėl šie algoritmai dar vadinami jutikliais pagrįstais padengimo algoritmais (angl. sensor-based coverage algoritghms).
+Tačiau ne visada įmanoma tenkinti visas šias sąlygas sudėtingose aplinkose, todėl kartais tenka taikyti prioritetinį vertinimą.
 
-Vieni iš pirmųjų darbų, susijusių su darbinės zonos padengimu [12], naudojo maršrutą, kuris būdavo iš anksto užprogramuojamas robote, nenaudojant algoritmo, kuris sugeneruotų padengimo kelią, bet įrašomas „rankiniu būdu“. Tam, kad būtų palengvintas kelio „generavimas“, buvo naudojami maršruto šablonai su pasikartojančia trajektorija, tačiau jie nebuvo tinkami tais atvejais, kai darbinis plotas turėjo kliūčių, kurių reikėdavo vengti. 
+ZPKP algoritmus galima klasifikuoti kaip heuristinius arba klasikinius, priklausomai nuo to, ar yra garantuojamas visiškas tikslinės srities padengimas. Nepriklausomai nuo to, algoritmai gali būti klasifikuojami kaip neprisitaikantys (angl. *off-line*) arba prisitaikantys (angl. *on-line*). Šią klasifikaciją iš pradžių pasiūlė Choset [14]. Neprisitaikantys algoritmai remiasi tik stacionaria informacija, o aplinka laikoma iš anksto žinoma. Tačiau prielaida, kad aplinka visiškai žinoma iš anksto, daugelyje scenarijų gali būti nerealistiška. Tuo tarpu prisitaikantys algoritmai nesiremia išankstinėmis žiniomis apie aprėpiamą aplinką ir naudoja realaus laiko jutiklių matavimus, kad padengtų tikslinę sritį. Todėl šie algoritmai dar vadinami jutikliais pagrįstais padengimo algoritmais (angl. *sensor-based coverage algorithms*).
 
-Kitas paprastas būdas — atsitiktinis maršrutas. Tam tikrais atvejais, tai gali būti tinkamas problemos sprendimo būdas. Jei grindys ilgą laiką valomos atsitiktine tvarka, jos turėtų būti švarios. Privalumas tas, kad tokios sistemos įgyvendinimas nėra sudėtingas, nereikia sudėtingų lokalizacijos jutiklių ir brangių skaičiavimo resursų. Tačiau dengiant dideles teritorijas, ypač povandenines ar oro, elektros energijos ir laiko sąnaudos būtų per didelės.
+Vieni iš pirmųjų darbų, susijusių su darbinės zonos padengimu [12], naudojo maršrutą, kuris būdavo iš anksto užprogramuojamas robote. Jame nebuvo naudojamas algoritmas, kuris sugeneruotų padengimo kelią — maršrutas buvo įrašomas „rankiniu būdu". Tam, kad būtų palengvintas kelio „generavimas", buvo naudojami maršruto šablonai su pasikartojančia trajektorija, tačiau jie nebuvo tinkami tais atvejais, kai darbinis plotas turėjo kliūčių, kurių reikėdavo vengti.
 
-Vis dėlto, didžiojoje dalyje ZPKP algoritmų, naudojama dekompozicija — tikslinės srities skaidymas į posritis (angl. cells), kurias lengva padengti naudojant paprastas judėjimo trajektorijas. Turint atskiras posritis, lieka išspręsti keliaujančio pirklio uždavinį, kad būtų aplankytos visos posritys.
+Kitas paprastas būdas — atsitiktinis maršrutas. Tam tikrais atvejais tai gali būti tinkamas problemos sprendimo būdas. Jei grindys ilgą laiką valomos atsitiktine tvarka, jos turėtų būti švarios. Privalumas tas, kad tokios sistemos įgyvendinimas nėra sudėtingas — nereikia sudėtingų lokalizacijos jutiklių ir brangių skaičiavimo resursų. Tačiau dengiant dideles teritorijas, ypač povandenines ar oro, elektros energijos ir laiko sąnaudos būtų per didelės.
+
+Vis dėlto didžiojoje dalyje ZPKP algoritmų naudojama dekompozicija — tikslinės srities skaidymas į posritis (angl. *cells*), kurias lengva padengti naudojant paprastas judėjimo trajektorijas. Turint atskiras posritis, lieka išspręsti keliaujančio pirklio uždavinį, kad būtų aplankytos visos posritys.Claude can make mistakes. Please double-check responses.
 
 ### Klasikiniai algoritmai
 
