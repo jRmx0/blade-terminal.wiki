@@ -68,7 +68,30 @@ Toliau bus aptariami skirtingi dekompozicijos metodai. Trapecinė dekompozicija 
 
 #### Trapecinė dekompozicija
 
+Trapecinės dekompozicijos metodas remiasi tuo, kad vertikali linija, vadinama pjūviu (angl. slice), braukiama iš kairės į dešinę per apribotą aplinką, kurioje yra poligoninių kliūčių. Ląstelės formuojamos atliekant atidarymo ir uždarymo operacijų seką, kurios įvyksta, kai pjūvis susiduria su įvykiu, t. y. kai pjūvis kerta poligono viršūnę. Yra trys įvykių tipai: IN, OUT ir MIDDLE. IN įvykio metu esama ląstelė uždaroma (taip užbaigiama jos konstrukcija) ir atidaromos dvi naujos ląstelės (taip pradedama jų konstrukcija) [(3 pav.)](#3fig). OUT įvykis yra atvirkščias: dvi ląstelės uždaromos, o viena nauja atidaroma [(4 pav.)](#4fig). IN įvykį galima suvokti kaip vienos ląstelės suskaidymą į dvi, o OUT įvykį – kaip dviejų ląstelių susijungimą į vieną. MIDDLE įvykio metu esama ląstelė uždaroma ir suformuojama nauja. Šių operacijų rezultatas – apribota aplinka, suskaidyta į trapecines ląsteles.
 
+<a id="fig3"></a>
+<div align="center">
+  <img src="https://raw.githubusercontent.com/wiki/jRmx0/Blade/Figs/Fig-3-In-Event.png" height="250">
+  <br>
+  <b>Pav. 3.</b> IN įvykis [102].
+</div>
+
+<a id="fig4"></a>
+<div align="center">
+  <img src="https://raw.githubusercontent.com/wiki/jRmx0/Blade/Figs/Fig-4-Out-Event.png" height="250">
+  <br>
+  <b>Pav. 4.</b> OUT įvykis [102].
+</div>
+
+Trapecinės dekompozicijos metodui būdinga tai, kad dėl pilno aprėpties užtikrinimo robotui tenka atlikti daug perteklinių judesių pirmyn ir atgal. Kairėje 5 paveikslo pusėje matyti, jog robotui reikia atlikti dar vieną papildomą išilginį judesį, kad padengtų likusią trapecinės ląstelės dalį. Tokį judesį galima laikyti tam tikra „kaina“, leidžiančia garantuoti visos aplinkos išsamų padengimą. Jeigu poligoninės kliūtys ar apribota aplinka turi daug viršūnių, tarp kurių susidaro už robotą mažesni tarpai, tuomet sukuriama daug tarpusavyje nepersidengiančių ląstelių, tačiau roboto aprėptis vis tiek persidengia ir yra perteklinė. Kitas trapecinės dekompozicijos trūkumas yra tas, kad ši technika taikoma tik poligoninėms aplinkoms.
+
+<a id="fig5"></a>
+<div align="center">
+  <img src="https://raw.githubusercontent.com/wiki/jRmx0/Blade/Figs/Fig-5-Fewer-cells-is-better.png" height="250">
+  <br>
+  <b>Pav. 5.</b> Mažiau ląstelių yra geriau [102].
+</div>
 
 #### Bustrofedono dekompozicija
 
