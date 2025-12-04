@@ -35,7 +35,7 @@ Viename iš ankstyviausių darbų apie ZPKP [13] buvo apibrėžti reikalavimai, 
 
 Tačiau ne visada įmanoma tenkinti visas šias sąlygas sudėtingose aplinkose, todėl kartais tenka taikyti prioritetinį vertinimą.
 
-ZPKP algoritmus galima klasifikuoti kaip heuristinius arba klasikinius, priklausomai nuo to, ar yra garantuojamas visiškas tikslinės srities padengimas. Nepriklausomai nuo to, algoritmai gali būti klasifikuojami kaip neprisitaikantys (angl. *off-line*) arba prisitaikantys (angl. *on-line*). Šią klasifikaciją iš pradžių pasiūlė Choset [14]. Neprisitaikantys algoritmai remiasi tik stacionaria informacija, o aplinka laikoma iš anksto žinoma. Tačiau prielaida, kad aplinka visiškai žinoma iš anksto, daugelyje scenarijų gali būti nerealistiška. Tuo tarpu prisitaikantys algoritmai nesiremia išankstinėmis žiniomis apie aprėpiamą aplinką ir naudoja realaus laiko jutiklių matavimus, kad padengtų tikslinę sritį. Todėl šie algoritmai dar vadinami jutikliais pagrįstais padengimo algoritmais (angl. *sensor-based coverage algorithms*).
+ZPKP algoritmus galima klasifikuoti kaip euristinius arba klasikinius, priklausomai nuo to, ar yra garantuojamas visiškas tikslinės srities padengimas. Nepriklausomai nuo to, algoritmai gali būti klasifikuojami kaip neprisitaikantys (angl. *off-line*) arba prisitaikantys (angl. *on-line*). Šią klasifikaciją iš pradžių pasiūlė Choset [14]. Neprisitaikantys algoritmai remiasi tik stacionaria informacija, o aplinka laikoma iš anksto žinoma. Tačiau prielaida, kad aplinka visiškai žinoma iš anksto, daugelyje scenarijų gali būti nerealistiška. Tuo tarpu prisitaikantys algoritmai nesiremia išankstinėmis žiniomis apie aprėpiamą aplinką ir naudoja realaus laiko jutiklių matavimus, kad padengtų tikslinę sritį. Todėl šie algoritmai dar vadinami jutikliais pagrįstais padengimo algoritmais (angl. *sensor-based coverage algorithms*).
 
 Vieni iš pirmųjų darbų, susijusių su darbinės zonos padengimu [12], naudojo maršrutą, kuris būdavo iš anksto užprogramuojamas robote. Jame nebuvo naudojamas algoritmas, kuris sugeneruotų padengimo kelią — maršrutas buvo įrašomas „rankiniu būdu". Tam, kad būtų palengvintas kelio „generavimas", buvo naudojami maršruto šablonai su pasikartojančia trajektorija, tačiau jie nebuvo tinkami tais atvejais, kai darbinis plotas turėjo kliūčių, kurių reikėdavo vengti.
 
@@ -43,12 +43,24 @@ Kitas paprastas būdas — atsitiktinis maršrutas. Tam tikrais atvejais tai gal
 
 ### Klasikiniai algoritmai
 
-Klasikiniai tikslūs sritinės dekompozicijos metodai (angl. Classical exact cellular decomposition methods) remiasi geometrine struktūra, kuri yra nesikertančių posričių visuma, sudaranti tikslinę sritį. Kiekviena posritis vadinama ląstele, o ląstelių sąjunga užpildo visą aplinką. Kiekvienoje ląstelėje padengimo maršrutą galima lengvai nustatyti, pavyzdžiui, paprastais judėjimais pirmyn ir atgal [(1 pav.)](), todėl padengimo maršruto planavimas sumažinamas iki judėjimo planavimo iš vienos ląstelės į kitą.
+Klasikiniai tikslūs sritinės dekompozicijos metodai (angl. Classical exact cellular decomposition methods) remiasi geometrine struktūra, kuri yra nesikertančių posričių visuma, sudaranti tikslinę sritį. Kiekviena posritis vadinama ląstele, o ląstelių sąjunga užpildo visą aplinką. Kiekvienoje ląstelėje padengimo maršrutą galima lengvai nustatyti, pavyzdžiui, paprastais judėjimais pirmyn ir atgal [(1 pav.)](#fig1), todėl padengimo maršruto planavimas sumažinamas iki judėjimo planavimo iš vienos ląstelės į kitą.
 
-Dvi ląstelės laikomos gretimomis (angl. adjacent), jei jos turi bendrą ribą. Gretimumo grafas (angl. adjacency graph) gali būti naudojamas ląstelinės dekompozicijos atvaizdavimui: grafo viršūnės žymi ląsteles, o briaunos – gretimumo ryšius tarp jų [(2 pav.)]().
+<a id="fig1"></a>
+<div align="center">
+  <img src="https://raw.githubusercontent.com/wiki/jRmx0/Blade/Figs/Fig-1-Boustrophedon-Path.png" height="250">
+  <br>
+  <b>Pav. 1.</b> Bustrofedono kelias [102].
+</div>
+
+Dvi ląstelės laikomos gretimomis (angl. adjacent), jei jos turi bendrą ribą. Gretimumo grafas (angl. adjacency graph) gali būti naudojamas ląstelinės dekompozicijos atvaizdavimui: grafo viršūnės žymi ląsteles, o briaunos – gretimumo ryšius tarp jų [(2 pav.)](#fig2).
 Tikslias ląstelines dekompozicijas galima sudaryti braukiant per erdvę tiesę (pvz., iš kairės į dešinę). Ląstelių ribos formuojamos tada, kai braukiančioji tiesė (angl. sweep line) susiduria su tam tikru įvykiu. Pavyzdžiui, įvykiu gali būti laikoma kliūties ar tikslinės srities viršūnė.
 
-![alt](url)
+<a id="fig2"></a>
+<div align="center">
+  <img src="https://raw.githubusercontent.com/wiki/jRmx0/Blade/Figs/Fig-2-Trapezoidal-decomposition-of-an-example-workspace-with-its-corresponding-adjacency-graph.png" height="250">
+  <br>
+  <b>Pav. 2.</b> Tikslinės srities suskaidymas ląstelėmis ir gretimumo grafo sudarymas naudojant Trapecinės dekompozicijos metodą [101].
+</div>
 
 Paprastai, algoritmai, paremti tikslios sritinės dekompozicijos metodais, padengimo maršrutą sugeneruoja per 2 žingsnius. Pirmiausia, tikslinė sritis suskaidoma į ląsteles ir dekompozicija išsaugoma kaip gretimumo grafas. Toliau, apskaičiuojama seka per gretimumo grafą, kuri aplanko kiekvieną grafo viršūnę tiksliai vieną kartą. Gauta seka nėra faktinis maršrutas, kiekvienai ląstelei ir keliui tarp ląstelių yra generuojamas atskiras, konkretus maršrutas.
 
@@ -102,3 +114,7 @@ Toliau bus aptariami skirtingi dekompozicijos metodai. Trapecinė dekompozicija 
 [14] H. Choset, Coverage for robotics—a survey of recent results, Annals of Mathematics and Artificial Intelligence 31 (2001)113–126.
 
 [15] J. Palacin, T. Palleja, I. Valganon, R. Pernia, J. Roca,Measuring coverage performances of a floor cleaning mobile robot using a vision system, in: Proceedings of the 2005 IEEE International Conferenceon, Robotics and Automation, 2005. ICRA 2005. 2005,pp.4236–4241.
+
+[101] Galceran, E., & Carreras, M. (2013). A survey on coverage path planning for robotics. Robotics and Autonomous systems, 61(12), 1258-1276. Prieiga: https://doi.org/10.1016/j.robot.2013.09.004.
+
+[102] Choset, H., & Pignon, P. (1998). Coverage path planning: The boustrophedon cellular decomposition. In Field and service robotics (pp. 203-209). London: Springer London. Prieiga: https://www.ri.cmu.edu/pub_files/pub4/choset_howie_1997_3/choset_howie_1997_3.pdf.
