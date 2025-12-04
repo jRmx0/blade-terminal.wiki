@@ -41,11 +41,11 @@ Vieni iš pirmųjų darbų, susijusių su darbinės zonos padengimu [12], naudoj
 
 Kitas paprastas būdas — atsitiktinis maršrutas. Tam tikrais atvejais tai gali būti tinkamas problemos sprendimo būdas. Jei grindys ilgą laiką valomos atsitiktine tvarka, jos turėtų būti švarios. Privalumas tas, kad tokios sistemos įgyvendinimas nėra sudėtingas — nereikia sudėtingų lokalizacijos jutiklių ir brangių skaičiavimo resursų. Tačiau dengiant dideles teritorijas, ypač povandenines ar oro, elektros energijos ir laiko sąnaudos būtų per didelės.
 
-Vis dėlto didžiojoje dalyje ZPKP algoritmų naudojama dekompozicija — tikslinės srities skaidymas į posritis (angl. *cells*), kurias lengva padengti naudojant paprastas judėjimo trajektorijas. Turint atskiras posritis, lieka išspręsti keliaujančio pirklio uždavinį, kad būtų aplankytos visos posritys.Claude can make mistakes. Please double-check responses.
+Vis dėlto didžiojoje dalyje ZPKP algoritmų naudojama dekompozicija — tikslinės srities skaidymas į posritis (angl. *cells*), kurias lengva padengti naudojant paprastas judėjimo trajektorijas. Turint atskiras posritis, lieka išspręsti keliaujančio pirklio uždavinį, kad būtų aplankytos visos posritys.
 
 ### Klasikiniai algoritmai
 
-
+Klas
 
 
 
@@ -53,7 +53,7 @@ Vis dėlto didžiojoje dalyje ZPKP algoritmų naudojama dekompozicija — tiksli
 
 
 
-#### Bustrofedono ląstelių skaidymas
+#### Bustrofedono sritinis skaidymas
 
 #### Iškiloji dekompozicija
 
