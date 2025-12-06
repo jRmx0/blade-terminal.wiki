@@ -45,7 +45,7 @@ Pagal padengimo užduoties reikalavimus galima išskirti kokybinius rodiklius, k
 
 Pagal [103], norint sugeneruoti optimalų maršrutą, ypač bepiločiams orlaiviams (angl. UAV — Unmanned Aerial Vehicle), reikia minimizuoti posūkių (brangiausių judėjimo operacijų) skaičių. Tai leidžia sumažinti bendrą maršruto ilgį, o taip ir vykdymo laiką bei energijos sąnaudas, nesumažinant tikslinės srities padengimo.
 
-ZPKP algoritmai skirstomi į klasikinius (garantuojančius visišką padengimą) ir euristinius (ieškančius pakankamai gero sprendimo greičiau). Nepriklausomai nuo to, pagal klasifikaciją, kurią pasiūlė Choset [14], algoritmai gali būti skirstomi į neprisitaikančius (angl. off-line) arba prisitaikančius (angl. on-line). Neprisitaikantys algoritmai remiasi tik stacionaria informacija, o aplinka laikoma iš anksto žinoma. Tačiau prielaida, kad aplinka visiškai žinoma iš anksto, daugelyje scenarijų gali būti nerealistiška. Tuo tarpu prisitaikantys algoritmai nesiremia išankstinėmis žiniomis apie aprėpiamą aplinką ir naudoja realaus laiko jutiklių matavimus, kad padengtų tikslinę sritį. Todėl šie algoritmai dar vadinami jutikliais pagrįstais padengimo algoritmais (angl. sensor-based coverage algorithms).
+ZPKP algoritmai skirstomi į klasikinius (garantuojančius visišką padengimą) ir euristinius (ieškančius pakankamai gero sprendimo greičiau). Nepriklausomai nuo to, pagal klasifikaciją, kurią pasiūlė Choset [104], algoritmai gali būti skirstomi į neprisitaikančius (angl. off-line) arba prisitaikančius (angl. on-line). Neprisitaikantys algoritmai remiasi tik stacionaria informacija, o aplinka laikoma iš anksto žinoma. Tačiau prielaida, kad aplinka visiškai žinoma iš anksto, daugelyje scenarijų gali būti nerealistiška. Tuo tarpu prisitaikantys algoritmai nesiremia išankstinėmis žiniomis apie aprėpiamą aplinką ir naudoja realaus laiko jutiklių matavimus, kad padengtų tikslinę sritį. Todėl šie algoritmai dar vadinami jutikliais pagrįstais padengimo algoritmais (angl. sensor-based coverage algorithms).
 
 Vieni iš pirmųjų darbų, susijusių su darbinės zonos padengimu [12], naudojo maršrutą, kuris būdavo iš anksto užprogramuojamas robote. Jame nebuvo naudojamas algoritmas, kuris sugeneruotų padengimo kelią — maršrutas buvo įrašomas rankiniu būdu. Tam, kad būtų palengvintas kelio įrašymas, buvo naudojami maršruto šablonai, tačiau jie nebuvo tinkami tais atvejais, kai darbinis plotas turėjo kliūčių, kurių reikėdavo vengti.
 
@@ -171,12 +171,12 @@ Užuot naudojus poligonų struktūrą IN ir OUT įvykiams nustatyti, šiame meto
 
 [13] Z.L.Cao,Y.Huang,E.L.Hall Region filling operations with random obstacle avoidance formobile robotics, Journal of Robotic Systems 5 (2) (1988) 87–102.
 
-[14] H. Choset, Coverage for robotics—a survey of recent results, Annals of Mathematics and Artificial Intelligence 31 (2001)113–126.
-
 [15] J. Palacin, T. Palleja, I. Valganon, R. Pernia, J. Roca,Measuring coverage performances of a floor cleaning mobile robot using a vision system, in: Proceedings of the 2005 IEEE International Conferenceon, Robotics and Automation, 2005. ICRA 2005. 2005,pp.4236–4241.
 
 [101] Galceran, E., & Carreras, M. (2013). A survey on coverage path planning for robotics. Robotics and Autonomous systems, 61(12), 1258-1276. Prieiga: https://doi.org/10.1016/j.robot.2013.09.004.
 
 [102] Choset, H., & Pignon, P. (1998). Coverage path planning: The boustrophedon cellular decomposition. In Field and service robotics (pp. 203-209). London: Springer London. Prieiga: https://www.ri.cmu.edu/pub_files/pub4/choset_howie_1997_3/choset_howie_1997_3.pdf.
 
-[103] Li, Y., Chen, H., Er, M. J., & Wang, X. (2011). Coverage path planning for UAVs based on enhanced exact cellular decomposition method. Mechatronics, 21(5), 876-885. Priega: https://doi.org/10.1016/j.mechatronics.2010.10.009 
+[103] Li, Y., Chen, H., Er, M. J., & Wang, X. (2011). Coverage path planning for UAVs based on enhanced exact cellular decomposition method. Mechatronics, 21(5), 876-885. Priega: https://doi.org/10.1016/j.mechatronics.2010.10.009. 
+
+[104] Choset, H. (2001). Coverage for robotics–a survey of recent results. Annals of mathematics and artificial intelligence, 31(1), 113-126. Prieiga: https://link.springer.com/article/10.1023/a:1016639210559.
