@@ -22,12 +22,12 @@ Praktikos uždaviniai:
 
 ## ANALITINĖ DALIS
 
-Mokomosios praktikos metu siekiama sukurti simuliacinę aplinką, skirtą tirti bei testuoti zonos padengimo kelio planavimo (angl. *Coverage Path Planning*) algoritmus. Zonos padengimo kelio planavimo (toliau — ZPKP) algoritmų tikslas — nustatyti maršrutą, kurį robotas sekdamas padengtų visą tikslinę sritį (angl. *area of interest*), vengdamas kliūčių. Ši užduotis yra esminė daugelyje robotikos taikymų [11], tokių kaip valymas [1], žolės pjovimas [3], konstrukcijų inspektavimas [4], žemės ūkis [6], stebėjimas [8], įskaitant tyrinėjimą, žemėlapių braižymą, paiešką ir gelbėjimą [9].
+Mokomosios praktikos metu siekiama sukurti simuliacinę aplinką, skirtą tirti bei testuoti zonos padengimo kelio planavimo (angl. Coverage Path Planning) algoritmus. Zonos padengimo kelio planavimo (toliau — ZPKP) algoritmų tikslas — nustatyti maršrutą, kurį robotas sekdamas padengtų visą tikslinę sritį (angl. Area of Interest), vengdamas kliūčių. Ši užduotis yra esminė daugelyje robotikos taikymų [11], tokių kaip valymas [1], žolės pjovimas [3], konstrukcijų inspektavimas [4], žemės ūkis [6], stebėjimas [8], įskaitant tyrinėjimą, žemėlapių braižymą, paiešką ir gelbėjimą [9].
 
-Viename iš ankstyviausių darbų apie ZPKP [13] buvo apibrėžti reikalavimai, kuriuos robotas turi įvykdyti, kad galėtų atlikti padengimo užduotį. Šie reikalavimai buvo aprašyti dvimatei aplinkai, tačiau tie patys kriterijai taikomi ir kitiems padengimo scenarijams:
+Viename iš ankstyviausių darbų apie ZPKP [13] buvo apibrėžti reikalavimai, kuriuos robotas turi įvykdyti, kad padengimo užduotis būtų atlikta. Šie reikalavimai aprašyti dvimatei aplinkai, tačiau tie patys kriterijai taikomi ir kitiems padengimo scenarijams:
 
-1. Robotas turi judėti per visus taškus tikslinėje srityje, visiškai ją padengdamas.
-2. Robotas turi padengti regioną be persidengiančių maršrutų.
+1. Robotas turi aplankyti visus tikslinės srities taškus, visiškai ją padengdamas.
+2. Robotas turi padengti tikslinę sritį be persidengiančių maršrutų.
 3. Reikalinga nepertraukiama ir nuosekli operacija be jokio maršruto pasikartojimo.
 4. Robotas turi išvengti visų kliūčių.
 5. Turi būti naudojamos paprastos judėjimo trajektorijos (pvz., tiesios linijos ar apskritimai), kad būtų paprastesnis roboto valdymas.
@@ -35,7 +35,17 @@ Viename iš ankstyviausių darbų apie ZPKP [13] buvo apibrėžti reikalavimai, 
 
 Tačiau ne visada įmanoma tenkinti visas šias sąlygas sudėtingose aplinkose, todėl kartais tenka taikyti prioritetinį vertinimą.
 
-ZPKP algoritmus galima klasifikuoti kaip euristinius arba klasikinius, priklausomai nuo to, ar yra garantuojamas visiškas tikslinės srities padengimas. Nepriklausomai nuo to, algoritmai gali būti klasifikuojami kaip neprisitaikantys (angl. *off-line*) arba prisitaikantys (angl. *on-line*). Šią klasifikaciją iš pradžių pasiūlė Choset [14]. Neprisitaikantys algoritmai remiasi tik stacionaria informacija, o aplinka laikoma iš anksto žinoma. Tačiau prielaida, kad aplinka visiškai žinoma iš anksto, daugelyje scenarijų gali būti nerealistiška. Tuo tarpu prisitaikantys algoritmai nesiremia išankstinėmis žiniomis apie aprėpiamą aplinką ir naudoja realaus laiko jutiklių matavimus, kad padengtų tikslinę sritį. Todėl šie algoritmai dar vadinami jutikliais pagrįstais padengimo algoritmais (angl. *sensor-based coverage algorithms*).
+Pagal padengimo užduoties reikalavimus galima išskirti kokybinius rodiklius, kuriais būtų galima įvertinti ZPKP algoritmus:
+
+1. Tikslinės srities padengimas.
+2. Maršruto persidengimas.
+3. Posūkių skaičius.
+4. Maršruto vykdimo laikas.
+5. Energijos sunaudojimas.
+
+Pagal [103], norint sugeneruoti „optimalų“ maršrutą, ypač dronams (angl. UAV —  Unmanned Aerial Vehicle), reikia minimizuoti posukių (brangiausių judėjimo operacijų) skaičių, kas leidžia sumažinti maršruto vykdimo kelią (ir taip sumažinamas maršruto vykdimo laikas bei energijos sunaudojimas) nesumažinant tikslinės srities padengimo.
+
+ZPKP algoritmus galima klasifikuoti kaip euristinius arba klasikinius, priklausomai nuo to, ar yra garantuojamas visiškas tikslinės srities padengimas. Nepriklausomai nuo to pagal klasifikaciją, kurią pasiūlė Choset [14], algoritmai gali būti klasifikuojami kaip neprisitaikantys (angl. off-line) arba prisitaikantys (angl. on-line). Neprisitaikantys algoritmai remiasi tik stacionaria informacija, o aplinka laikoma iš anksto žinoma. Tačiau prielaida, kad aplinka visiškai žinoma iš anksto, daugelyje scenarijų gali būti nerealistiška. Tuo tarpu prisitaikantys algoritmai nesiremia išankstinėmis žiniomis apie aprėpiamą aplinką ir naudoja realaus laiko jutiklių matavimus, kad padengtų tikslinę sritį. Todėl šie algoritmai dar vadinami jutikliais pagrįstais padengimo algoritmais (angl. sensor-based coverage algorithms).
 
 Vieni iš pirmųjų darbų, susijusių su darbinės zonos padengimu [12], naudojo maršrutą, kuris būdavo iš anksto užprogramuojamas robote. Jame nebuvo naudojamas algoritmas, kuris sugeneruotų padengimo kelią — maršrutas buvo įrašomas „rankiniu būdu". Tam, kad būtų palengvintas kelio „generavimas", buvo naudojami maršruto šablonai su pasikartojančia trajektorija, tačiau jie nebuvo tinkami tais atvejais, kai darbinis plotas turėjo kliūčių, kurių reikėdavo vengti.
 
@@ -168,3 +178,5 @@ Užuot naudojus poligonų struktūrą IN ir OUT įvykiams nustatyti, šiame meto
 [101] Galceran, E., & Carreras, M. (2013). A survey on coverage path planning for robotics. Robotics and Autonomous systems, 61(12), 1258-1276. Prieiga: https://doi.org/10.1016/j.robot.2013.09.004.
 
 [102] Choset, H., & Pignon, P. (1998). Coverage path planning: The boustrophedon cellular decomposition. In Field and service robotics (pp. 203-209). London: Springer London. Prieiga: https://www.ri.cmu.edu/pub_files/pub4/choset_howie_1997_3/choset_howie_1997_3.pdf.
+
+[103] Li, Y., Chen, H., Er, M. J., & Wang, X. (2011). Coverage path planning for UAVs based on enhanced exact cellular decomposition method. Mechatronics, 21(5), 876-885. Priega: https://doi.org/10.1016/j.mechatronics.2010.10.009 
