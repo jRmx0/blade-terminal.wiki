@@ -179,4 +179,4 @@ Užuot naudojus poligonų struktūrą IN ir OUT įvykiams nustatyti, šiame meto
 
 [103] Li, Y., Chen, H., Er, M. J., & Wang, X. (2011). Coverage path planning for UAVs based on enhanced exact cellular decomposition method. Mechatronics, 21(5), 876-885. Priega: https://doi.org/10.1016/j.mechatronics.2010.10.009. 
 
-[104] Choset, H. (2001). Coverage for robotics–a survey of recent results. Annals of mathematics and artificial intelligence, 31(1), 113-126. Prieiga: https://link.springer.com/article/10.1023/a:1016639210559.
+[104] Choset, H. (2001). Coverage for robotics–a survey of recent results. Annals of mathematics and artificial intelligence, 31(1), 113-126. Prieiga: https://link.springer.com/content/pdf/10.1023/A:1016639210559.pdf.
