@@ -147,6 +147,8 @@ Iškiliosios dekompozicijos metodas [105] išvengia pjūvio tiesės apribojimų,
 
 1. Nustatomi daugiakampių vidiniai (nukreipti į dengiamą plotą) kampai, viršijantys 180°.
 2. Šiuos kampus sudarančios kraštinės pratęsiamos dengiamame plote tol, kol pasiekia jo ribą arba susiduria su kliūtimi (10 pav.)[#fig10]. Tokiu būdu dengiamasis plotas padalijamas į iškiluosius daugiakampius (daugiakampius, kurių visi vidiniai kampai mažesni nei 180°).
+3. Iš gautų daugiakampių (11 pav.)[#fig11] sukuriamas rinkinys, su visais įmanomais iškilaisiais daugiakampiais, kurie gali būti sudaryti iš daugiakampių gautų antrame žingsnyje.
+4. Išrenkamas toks rinkinio poaibis (12 pav.)[#fig12], kuris padengia visą plotą be persidengimų ir minimizuoja bendrą daugiakampių plotį (angl. width – trumpiausią atstumą tarp dviejų lygiagrečių tiesių, kurios pilnai aprėpia daugiakampį).
 
 <a id="fig10"></a>
 <div align="center">
@@ -155,16 +157,12 @@ Iškiliosios dekompozicijos metodas [105] išvengia pjūvio tiesės apribojimų,
   <b>Pav. 10.</b> Kraštinių pratęsimas [105].
 </div>
 
-3. Iš gautų daugiakampių (11 pav.)[#fig11] sukuriamas rinkinys, su visais įmanomais iškilaisiais daugiakampiais, kurie gali būti sudaryti iš daugiakampių gautų antrame žingsnyje.
-
 <a id="fig11"></a>
 <div align="center">
   <img src="https://raw.githubusercontent.com/wiki/jRmx0/Blade/Figs/Fig-11-Initial-sub-polygon-set-with-identifiers.png" height="200">
   <br>
   <b>Pav. 11.</b> Dengiamojo ploto suskaidymas į iškiliuosius daugiakampius [105].
 </div>
-
-4. Išrenkamas toks rinkinio poaibis (12 pav.)[#fig12], kuris padengia visą plotą be persidengimų ir minimizuoja bendrą daugiakampių plotį (angl. width – trumpiausią atstumą tarp dviejų lygiagrečių tiesių, kurios pilnai aprėpia daugiakampį).
 
 <a id="fig12"></a>
 <div align="center">
@@ -179,7 +177,7 @@ Trečiajame žingsnyje skaičiavimo laikas auga eksponentiškai dėl visų įman
 
 #### Iškiloji dekompozicija
 
-Iškiliosios dekompozicijos metodas sugeneruotų daugiakampių apjungimui naudoja algoritmą, kuris vietoj visų galimų daugiakampių kombinacijų tikrinimo kuria kiekvieno dydžio *i* junginius tik iš dviejų mažesnių, vienodo dydžio $\frac{i}{2}$ junginių. Tai drastiškai sumažina paieškos erdvę, pagreitina skaičiavimus ir vis tiek duoda beveik optimalius rezultatus, nors kartais praleidžiamos geriausios kombinacijos.
+Iškilosios dekompozicijos metodas sugeneruotų daugiakampių apjungimui naudoja algoritmą, kuris vietoj visų galimų daugiakampių kombinacijų tikrinimo kuria kiekvieno dydžio *i* junginius tik iš dviejų mažesnių, vienodo dydžio $\frac{i}{2}$ junginių. Tai drastiškai sumažina paieškos erdvę, pagreitina skaičiavimus ir vis tiek duoda beveik optimalius rezultatus, nors kartais praleidžiamos geriausios kombinacijos.
 
 ## METODINĖ DALIS
 
