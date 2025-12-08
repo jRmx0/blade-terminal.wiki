@@ -81,7 +81,7 @@ Tikslias ląstelines dekompozicijas galima sudaryti braukiant per erdvę tiesę 
 
 Paprastai, algoritmai, paremti tikslios sritinės dekompozicijos metodais, padengimo maršrutą sugeneruoja per 2 žingsnius. Pirmiausia, tikslinė sritis suskaidoma į ląsteles ir dekompozicija išsaugoma kaip gretimumo grafas. Toliau, apskaičiuojama seka per gretimumo grafą, kuri aplanko kiekvieną grafo viršūnę tiksliai vieną kartą. Gauta seka nėra faktinis maršrutas, kiekvienai ląstelei ir keliui tarp ląstelių yra generuojamas atskiras, konkretus maršrutas.
 
-Toliau bus aptariami skirtingi dekompozicijos metodai. Trapecinė dekompozicija (angl. Trapezoidal decomposition) ir Bustrofedono dekompozicija (angl. Boustrophedon decomposition), tai du puikiai žinomi neprisitaikantys ląstelinės dekompozicijos metodai, kurie padėjo pagrindus ZPKP uždavinio sprendime. Iškiloji dekompozicija (angl. Convex Decomposition), tai naujas metodas [105], kurio neriboja braukimo tiesė, nes ląstelės skaidomas pagal vidinių kampų geometriją.
+Toliau bus aptariami skirtingi dekompozicijos metodai. Trapecinė dekompozicija (angl. Trapezoidal decomposition) ir Bustrofedono dekompozicija (angl. Boustrophedon decomposition), tai du puikiai žinomi neprisitaikantys ląstelinės dekompozicijos metodai, kurie padėjo pagrindus ZPKP uždavinio sprendime. Iškiloji dekompozicija (angl. Convex Decomposition), tai metodas [105], kurio neriboja braukimo tiesė, nes ląstelės skaidomas pagal vidinių kampų geometriją.
 
 #### Trapecinė dekompozicija
 
@@ -139,13 +139,48 @@ Užuot naudojus poligonų struktūrą IN ir OUT įvykiams nustatyti, šiame meto
 
 Šį metodą riboja tai, kad naudojama tik viena pjūvio kryptis. Kompleksiškose aplinkose vienos krypties pjūvis, būtų optimalus tik daliai ląstelių, todėl nukenčia bendras rezultatas. Kaip ir trapecinė dekompozicija, šis metodas daro prielaidą, jog kliūtys yra poligoninės, o aplinka iš anksto žinoma, todėl jis priskiriamas prie neprisitaikančių metodų.
 
+Bendrai, pjūviu pagrįstos dekompozicijos metodai turi pritaikymo apribojimą. Jie nepritaikyti situacijoms, kai daugiau nei viena viršūnė kerta pjūvio tiesę, todėl visos viršūnės turi būti unikalios pjūvio krypties atžvilgiu. Kai aplinka sudaryta iš sudėtingų daugiakampių, tai pasunkina optimalios kripties paiešką, nes ne visos kryptys gali būti naudojamos. 
+
 #### Iškiloji dekompozicija
 
+Iškiliosios dekompozicijos metodas [105] išvengia pjūvio tiesės apribojimų, atliekant dekompoziciją pagal aplinkos geometriją. Algoritmas susideda iš keturių žingsnių:
 
+1. Nustatomi daugiakampių vidiniai (nukreipti į dengiamą plotą) kampai, viršijantys 180°.
+2. Šiuos kampus sudarančios kraštinės pratęsiamos dengiamame plote tol, kol pasiekia jo ribą arba susiduria su kliūtimi (10 pav.)[#fig10]. Tokiu būdu dengiamasis plotas padalijamas į iškiluosius daugiakampius (daugiakampius, kurių visi vidiniai kampai mažesni nei 180°).
 
-### Euristikomis grindžiami algoritmai
+<a id="fig10"></a>
+<div align="center">
+  <img src="https://raw.githubusercontent.com/wiki/jRmx0/Blade/Figs/Fig-10-Interior-extension-of-edges.png" height="200">
+  <br>
+  <b>Pav. 10.</b> Kraštinių pratęsimas [105].
+</div>
 
----
+3. Iš gautų daugiakampių (11 pav.)[#fig11] sukuriamas rinkinys, su visais įmanomais iškilaisiais daugiakampiais, kurie gali būti sudaryti iš daugiakampių gautų antrame žingsnyje.
+
+<a id="fig11"></a>
+<div align="center">
+  <img src="https://raw.githubusercontent.com/wiki/jRmx0/Blade/Figs/Fig-11-Initial-sub-polygon-set-with-identifiers.png" height="200">
+  <br>
+  <b>Pav. 11.</b> Dengiamojo ploto suskaidymas į iškiliuosius daugiakampius [105].
+</div>
+
+4. Išrenkamas toks rinkinio poaibis (12 pav.)[#fig12], kuris padengia visą plotą be persidengimų ir minimizuoja bendrą daugiakampių plotį (angl. width – trumpiausią atstumą tarp dviejų lygiagrečių tiesių, kurios pilnai aprėpia daugiakampį).
+
+<a id="fig12"></a>
+<div align="center">
+  <img src="https://raw.githubusercontent.com/wiki/jRmx0/Blade/Figs/Fig-12-Final-solution-of-the proposed-method.png" height="200">
+  <br>
+  <b>Pav. 12.</b> Galutinis rezultatas, radus optimalų apjungtų daugiakampių poaibį [105].
+</div>
+
+Trečiajame žingsnyje skaičiavimo laikas auga eksponentiškai dėl visų įmanomų kombinacijų tikrinimo. Todėl sudėtingose aplinkose būtina taikyti euristikomis grįstus metodus.
+
+### Euristikomis grįsti algoritmai
+
+#### Iškiloji dekompozicija
+
+Iškiliosios dekompozicijos metodas sugeneruotų daugiakampių apjungimui naudoja algoritmą, kuris vietoj visų galimų daugiakampių kombinacijų tikrinimo kuria kiekvieno dydžio *i* junginius tik iš dviejų mažesnių, vienodo dydžio $\frac{i}{2}$ junginių. Tai drastiškai sumažina paieškos erdvę, pagreitina skaičiavimus ir vis tiek duoda beveik optimalius rezultatus, nors kartais praleidžiamos geriausios kombinacijos.
+
 ## METODINĖ DALIS
 
 ## ĮGYVENDINIMO DALIS
@@ -193,3 +228,7 @@ Užuot naudojus poligonų struktūrą IN ir OUT įvykiams nustatyti, šiame meto
 [105] Nielsen, L. D., Sung, I., & Nielsen, P. (2019). Convex Decomposition for a Coverage Path Planning for Autonomous Vehicles: Interior Extension of Edges. Sensors, 19(19), 4165. Prieiga: https://doi.org/10.3390/s19194165.
 
 [106] Höffmann, M., Patel, S., & Büskens, C. (2024). Optimal guidance track generation for precision agriculture: A review of coverage path planning techniques. Journal of Field Robotics, 41(3), 823-844. Prieiga: https://doi.org/10.1002/rob.22286.
+
+[107] Jiao, Y. S., Wang, X. M., Chen, H., & Li, Y. (2010, June). Research on the coverage path planning of UAVs for polygon areas. In 2010 5th IEEE Conference on Industrial Electronics and Applications (pp. 1467-1472). IEEE. Prieiga: https://ieeexplore.ieee.org/abstract/document/5514816.
+
+[108] Li, Y., Chen, H., Er, M. J., & Wang, X. (2011). Coverage path planning for UAVs based on enhanced exact cellular decomposition method. Mechatronics, 21(5), 876-885. Prieiga: https://doi.org/10.1016/j.mechatronics.2010.10.009. 
