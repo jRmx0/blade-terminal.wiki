@@ -43,9 +43,16 @@ Pagal padengimo užduoties reikalavimus galima išskirti kokybinius rodiklius, k
 4. Maršruto vykdimo laikas.
 5. Energijos sunaudojimas.
 
-Pagal [103], norint sugeneruoti optimalų maršrutą, ypač bepiločiams orlaiviams (angl. UAV — Unmanned Aerial Vehicle), reikia minimizuoti posūkių (brangiausių judėjimo operacijų) skaičių. Tai leidžia sumažinti bendrą maršruto ilgį, o taip ir vykdymo laiką bei energijos sąnaudas, nesumažinant tikslinės srities padengimo.
+Pagal [103], [106], norint sugeneruoti optimalų maršrutą, ypač bepiločiams orlaiviams (angl. UAV — Unmanned Aerial Vehicle), dažniausiai minimizuojamas posūkių (brangios judėjimo operacijos, dėl kurių robotui reikia stabdyti ir akseleruoti) skaičius. Tai leidžia sumažinti bendrą maršruto ilgį, o taip ir vykdymo laiką bei energijos sąnaudas, nesumažinant tikslinės srities padengimo.
 
-ZPKP algoritmai skirstomi į klasikinius (garantuojančius visišką padengimą) ir euristinius (ieškančius pakankamai gero sprendimo greičiau). Nepriklausomai nuo to, pagal klasifikaciją, kurią pasiūlė Choset [104], algoritmai gali būti skirstomi į neprisitaikančius (angl. off-line) arba prisitaikančius (angl. on-line). Neprisitaikantys algoritmai remiasi tik stacionaria informacija, o aplinka laikoma iš anksto žinoma. Tačiau prielaida, kad aplinka visiškai žinoma iš anksto, daugelyje scenarijų gali būti nerealistiška. Tuo tarpu prisitaikantys algoritmai nesiremia išankstinėmis žiniomis apie aprėpiamą aplinką ir naudoja realaus laiko jutiklių matavimus, kad padengtų tikslinę sritį. Todėl šie algoritmai dar vadinami jutikliais pagrįstais padengimo algoritmais (angl. sensor-based coverage algorithms).
+ZPKP algoritmai skirstomi į klasikinius (garantuojančius visišką padengimą [1 pav., a)](#fig1)) ir euristinius (ieškančius pakankamai gero sprendimo greičiau [1 pav., b)](#fig1)). Nepriklausomai nuo to, pagal klasifikaciją, kurią pasiūlė Choset [104], algoritmai gali būti skirstomi į neprisitaikančius (angl. off-line) arba prisitaikančius (angl. on-line). Neprisitaikantys algoritmai remiasi tik stacionaria informacija, o aplinka laikoma iš anksto žinoma. Tačiau prielaida, kad aplinka visiškai žinoma iš anksto, daugelyje scenarijų gali būti nerealistiška. Tuo tarpu prisitaikantys algoritmai nesiremia išankstinėmis žiniomis apie aprėpiamą aplinką ir naudoja realaus laiko jutiklių matavimus, kad padengtų tikslinę sritį. Todėl šie algoritmai dar vadinami jutikliais pagrįstais padengimo algoritmais (angl. sensor-based coverage algorithms).
+
+<a id="fig1"></a>
+<div align="center">
+  <img src="https://raw.githubusercontent.com/wiki/jRmx0/Blade/Figs/Fig-9-The-two-prominent-classes-of-cellular-decomposition-approaches.png" height="200">
+  <br>
+  <b>Pav. 1.</b> Dvi pagrindinės ląstelinės dekompozicijos klasės: a) — aproksimuota, b) — tiksli, [106].
+</div>
 
 Vieni iš pirmųjų darbų, susijusių su darbinės zonos padengimu [12], naudojo maršrutą, kuris būdavo iš anksto užprogramuojamas robote. Jame nebuvo naudojamas algoritmas, kuris sugeneruotų padengimo kelią — maršrutas buvo įrašomas rankiniu būdu. Tam, kad būtų palengvintas kelio įrašymas, buvo naudojami maršruto šablonai, tačiau jie nebuvo tinkami tais atvejais, kai darbinis plotas turėjo kliūčių, kurių reikėdavo vengti.
 
@@ -53,86 +60,88 @@ Kitas paprastas būdas — atsitiktinis maršrutas. Tam tikrais atvejais tai gal
 
 ### Klasikiniai algoritmai
 
-Klasikiniai tikslūs sritinės dekompozicijos metodai (angl. Classical exact cellular decomposition methods) remiasi geometrine struktūra, kuri yra nesikertančių posričių visuma, sudaranti tikslinę sritį. Kiekviena posritis vadinama ląstele, o ląstelių sąjunga užpildo visą aplinką. Kiekvienoje ląstelėje padengimo maršrutą galima lengvai nustatyti, pavyzdžiui, paprastais judėjimais pirmyn ir atgal [(1 pav.)](#fig1), todėl padengimo maršruto planavimas sumažinamas iki judėjimo planavimo iš vienos ląstelės į kitą.
-
-<a id="fig1"></a>
-<div align="center">
-  <img src="https://raw.githubusercontent.com/wiki/jRmx0/Blade/Figs/Fig-1-Boustrophedon-Path.png" height="200">
-  <br>
-  <b>Pav. 1.</b> Bustrofedono kelias [102].
-</div>
-
-Dvi ląstelės laikomos gretimomis (angl. adjacent), jei jos turi bendrą ribą. Gretimumo grafas (angl. adjacency graph) gali būti naudojamas ląstelinės dekompozicijos atvaizdavimui: grafo viršūnės žymi ląsteles, o briaunos — gretimumo ryšius tarp jų [(2 pav.)](#fig2).
-Tikslias ląstelines dekompozicijas galima sudaryti braukiant per erdvę tiesę (pvz., iš kairės į dešinę). Ląstelių ribos formuojamos tada, kai braukiančioji tiesė (angl. sweep line) susiduria su tam tikru įvykiu. Pavyzdžiui, įvykiu gali būti laikoma kliūties ar tikslinės srities viršūnė.
+Klasikiniai tikslūs sritinės dekompozicijos metodai (angl. Classical exact cellular decomposition methods) remiasi geometrine struktūra, kuri yra nesikertančių posričių visuma, sudaranti tikslinę sritį. Kiekviena posritis vadinama ląstele, o ląstelių sąjunga užpildo visą aplinką. Kiekvienoje ląstelėje padengimo maršrutą galima lengvai nustatyti, pavyzdžiui, paprastais judėjimais pirmyn ir atgal [(2 pav.)](#fig2), todėl padengimo maršruto planavimas sumažinamas iki judėjimo planavimo iš vienos ląstelės į kitą.
 
 <a id="fig2"></a>
 <div align="center">
+  <img src="https://raw.githubusercontent.com/wiki/jRmx0/Blade/Figs/Fig-1-Boustrophedon-Path.png" height="200">
+  <br>
+  <b>Pav. 2.</b> Bustrofedono kelias [102].
+</div>
+
+Dvi ląstelės laikomos gretimomis (angl. adjacent), jei jos turi bendrą ribą. Gretimumo grafas (angl. adjacency graph) gali būti naudojamas ląstelinės dekompozicijos atvaizdavimui: grafo viršūnės žymi ląsteles, o briaunos — gretimumo ryšius tarp jų [(3 pav.)](#fig3).
+Tikslias ląstelines dekompozicijas galima sudaryti braukiant per erdvę tiesę (pvz., iš kairės į dešinę). Ląstelių ribos formuojamos tada, kai braukiančioji tiesė (angl. sweep line) susiduria su tam tikru įvykiu. Pavyzdžiui, įvykiu gali būti laikoma kliūties ar tikslinės srities viršūnė.
+
+<a id="fig3"></a>
+<div align="center">
   <img src="https://raw.githubusercontent.com/wiki/jRmx0/Blade/Figs/Fig-2-Trapezoidal-decomposition-of-an-example-workspace-with-its-corresponding-adjacency-graph.png" height="250">
   <br>
-  <b>Pav. 2.</b> Tikslinės srities suskaidymas ląstelėmis ir gretimumo grafo sudarymas naudojant Trapecinės dekompozicijos metodą [101].
+  <b>Pav. 3.</b> Tikslinės srities suskaidymas ląstelėmis ir gretimumo grafo sudarymas naudojant Trapecinės dekompozicijos metodą [101].
 </div>
 
 Paprastai, algoritmai, paremti tikslios sritinės dekompozicijos metodais, padengimo maršrutą sugeneruoja per 2 žingsnius. Pirmiausia, tikslinė sritis suskaidoma į ląsteles ir dekompozicija išsaugoma kaip gretimumo grafas. Toliau, apskaičiuojama seka per gretimumo grafą, kuri aplanko kiekvieną grafo viršūnę tiksliai vieną kartą. Gauta seka nėra faktinis maršrutas, kiekvienai ląstelei ir keliui tarp ląstelių yra generuojamas atskiras, konkretus maršrutas.
 
-Toliau bus aptariami skirtingi dekompozicijos metodai. Trapecinė dekompozicija (angl. Trapezoidal decomposition) ir Bustrofedono dekompozicija (angl. Boustrophedon decomposition), tai du puikiai žinomi neprisitaikantys ląstelinės dekompozicijos metodai, kurie padėjo pagrindus ZPKP uždavinio sprendime. Iškiloji dekompozicija (angl. Convex Decomposition), tai metodas, kurio neriboja braukimo tiesė, nes ląstelės skaidomas pagal vidinių kampų geometriją.
+Toliau bus aptariami skirtingi dekompozicijos metodai. Trapecinė dekompozicija (angl. Trapezoidal decomposition) ir Bustrofedono dekompozicija (angl. Boustrophedon decomposition), tai du puikiai žinomi neprisitaikantys ląstelinės dekompozicijos metodai, kurie padėjo pagrindus ZPKP uždavinio sprendime. Iškiloji dekompozicija (angl. Convex Decomposition), tai naujas metodas [105], kurio neriboja braukimo tiesė, nes ląstelės skaidomas pagal vidinių kampų geometriją.
 
 #### Trapecinė dekompozicija
 
-Trapecinės dekompozicijos metodas remiasi tuo, kad vertikali linija, vadinama pjūviu (angl. slice), braukiama iš kairės į dešinę per apribotą aplinką, kurioje yra poligoninių kliūčių. Ląstelės formuojamos atliekant atidarymo ir uždarymo operacijų seką, kurios įvyksta, kai pjūvis susiduria su įvykiu, t. y. kai pjūvis kerta poligono viršūnę. Yra trys įvykių tipai: IN, OUT ir MIDDLE. IN įvykio metu esama ląstelė uždaroma (taip užbaigiama jos konstrukcija) ir atidaromos dvi naujos ląstelės (taip pradedama jų konstrukcija) [(3 pav.)](#3fig). OUT įvykis yra atvirkščias: dvi ląstelės uždaromos, o viena nauja atidaroma [(4 pav.)](#4fig). IN įvykį galima suvokti kaip vienos ląstelės suskaidymą į dvi, o OUT įvykį — kaip dviejų ląstelių susijungimą į vieną. MIDDLE įvykio metu esama ląstelė uždaroma ir suformuojama nauja. Šių operacijų rezultatas — apribota aplinka, suskaidyta į trapecines ląsteles.
-
-<a id="fig3"></a>
-<div align="center">
-  <img src="https://raw.githubusercontent.com/wiki/jRmx0/Blade/Figs/Fig-3-In-Event.png" height="200">
-  <br>
-  <b>Pav. 3.</b> IN įvykis [102].
-</div>
+Trapecinės dekompozicijos metodas remiasi tuo, kad vertikali linija, vadinama pjūviu (angl. slice), braukiama iš kairės į dešinę per apribotą aplinką, kurioje yra poligoninių kliūčių. Ląstelės formuojamos atliekant atidarymo ir uždarymo operacijų seką, kurios įvyksta, kai pjūvis susiduria su įvykiu, t. y. kai pjūvis kerta poligono viršūnę. Yra trys įvykių tipai: IN, OUT ir MIDDLE. IN įvykio metu esama ląstelė uždaroma (taip užbaigiama jos konstrukcija) ir atidaromos dvi naujos ląstelės (taip pradedama jų konstrukcija) [(4 pav.)](#fig4). OUT įvykis yra atvirkščias: dvi ląstelės uždaromos, o viena nauja atidaroma [(5 pav.)](#fig5). IN įvykį galima suvokti kaip vienos ląstelės suskaidymą į dvi, o OUT įvykį — kaip dviejų ląstelių susijungimą į vieną. MIDDLE įvykio metu esama ląstelė uždaroma ir suformuojama nauja. Šių operacijų rezultatas — apribota aplinka, suskaidyta į trapecines ląsteles.
 
 <a id="fig4"></a>
 <div align="center">
-  <img src="https://raw.githubusercontent.com/wiki/jRmx0/Blade/Figs/Fig-4-Out-Event.png" height="200">
+  <img src="https://raw.githubusercontent.com/wiki/jRmx0/Blade/Figs/Fig-3-In-Event.png" height="200">
   <br>
-  <b>Pav. 4.</b> OUT įvykis [102].
+  <b>Pav. 4.</b> IN įvykis [102].
 </div>
-
-Trapecinės dekompozicijos metodui būdinga tai, kad dėl pilno aprėpties užtikrinimo robotui tenka atlikti daug perteklinių judesių pirmyn ir atgal. Kairėje [5](#fig5) paveikslo pusėje matyti, jog robotui reikia atlikti dar vieną papildomą išilginį judesį, kad padengtų likusią trapecinės ląstelės dalį. Tokį judesį galima laikyti tam tikra „kaina“, leidžiančia garantuoti visos aplinkos išsamų padengimą. Jeigu poligoninės kliūtys ar apribota aplinka turi daug viršūnių, tarp kurių susidaro už robotą mažesni tarpai, tuomet sukuriama daug tarpusavyje nepersidengiančių ląstelių, tačiau roboto aprėptis vis tiek persidengia ir yra perteklinė. Kitas trapecinės dekompozicijos trūkumas yra tas, kad ši technika taikoma tik poligoninėms aplinkoms.
 
 <a id="fig5"></a>
 <div align="center">
-  <img src="https://raw.githubusercontent.com/wiki/jRmx0/Blade/Figs/Fig-5-Fewer-cells-is-better.png" height="200">
+  <img src="https://raw.githubusercontent.com/wiki/jRmx0/Blade/Figs/Fig-4-Out-Event.png" height="200">
   <br>
-  <b>Pav. 5.</b> Mažiau ląstelių yra geriau [102].
+  <b>Pav. 5.</b> OUT įvykis [102].
 </div>
+
+Trapecinės dekompozicijos metodui būdinga tai, kad dėl pilno aprėpties užtikrinimo robotui tenka atlikti daug perteklinių judesių pirmyn ir atgal. Kairėje [(6 pav.)](#fig6) paveikslo pusėje matyti, jog robotui reikia atlikti dar vieną papildomą išilginį judesį, kad padengtų likusią trapecinės ląstelės dalį. Tokį judesį galima laikyti tam tikra „kaina“, leidžiančia garantuoti visos aplinkos išsamų padengimą. Jeigu poligoninės kliūtys ar apribota aplinka turi daug viršūnių, tarp kurių susidaro už robotą mažesni tarpai, tuomet sukuriama daug tarpusavyje nepersidengiančių ląstelių, tačiau roboto aprėptis vis tiek persidengia ir yra perteklinė. Kitas trapecinės dekompozicijos trūkumas yra tas, kad ši technika taikoma tik poligoninėms aplinkoms.
 
 <a id="fig6"></a>
 <div align="center">
+  <img src="https://raw.githubusercontent.com/wiki/jRmx0/Blade/Figs/Fig-5-Fewer-cells-is-better.png" height="200">
+  <br>
+  <b>Pav. 6.</b> Mažiau ląstelių yra geriau [102].
+</div>
+
+<a id="fig7"></a>
+<div align="center">
   <img src="https://raw.githubusercontent.com/wiki/jRmx0/Blade/Figs/Fig-6-Trapezoidal-decomposition.png" height="200">
   <br>
-  <b>Pav. 6.</b> Trapecinė dekompozicija [102].
+  <b>Pav. 7.</b> Trapecinė dekompozicija [102].
 </div>
 
 #### Bustrofedono dekompozicija
 
-Bustrofedono ląstelinė dekompozicija yra trapecinės dekompozicijos patobulinimas, sukurtas siekiant sumažinti perteklinių ilginio judesių skaičių. Visos ląstelės tarp IN ir OUT įvykių sujungiamos į vieną ląstelę. Palyginus trapecinę dekompoziciją [6](#fig6) paveiksle su Bustrofedono dekompozicija [7](#fig7) paveiksle, matyti kad Bastrofedono dekompozicija turi mažesnį ląstelių skaičių.
-
-<a id="fig7"></a>
-<div align="center">
-  <img src="https://raw.githubusercontent.com/wiki/jRmx0/Blade/Figs/Fig-7-Boustrophedon-decomposition.png" height="200">
-  <br>
-  <b>Pav. 7.</b> Bustrefedono dekompozicija [102].
-</div>
-
-Užuot naudojus poligonų struktūrą IN ir OUT įvykiams nustatyti, šiame metode remiamasi pjūvio (angl. slice) jungiamumo pokyčiais, kuriais nustatomas įvykis (angl. event). Toks įvykis paprastai vadinamas kritiniu tašku (angl. critical point), ir jis taikomas įvairiose maršruto planavimo metodikose. Naudodamas kritinius taškus robotas gali atlikti zonos padengimą ir kreivose, diskretizuotose aplinkose [(8 pav.)]().
+Bustrofedono ląstelinė dekompozicija yra trapecinės dekompozicijos patobulinimas, sukurtas siekiant sumažinti perteklinių ilginio judesių skaičių. Visos ląstelės tarp IN ir OUT įvykių sujungiamos į vieną ląstelę. Palyginus trapecinę dekompoziciją [(7 pav.)](#fig7) paveiksle su Bustrofedono dekompozicija [(8 pav.)](#fig8) paveiksle, matyti kad Bastrofedono dekompozicija turi mažesnį ląstelių skaičių.
 
 <a id="fig8"></a>
 <div align="center">
+  <img src="https://raw.githubusercontent.com/wiki/jRmx0/Blade/Figs/Fig-7-Boustrophedon-decomposition.png" height="200">
+  <br>
+  <b>Pav. 8.</b> Bustrefedono dekompozicija [102].
+</div>
+
+Užuot naudojus poligonų struktūrą IN ir OUT įvykiams nustatyti, šiame metode remiamasi pjūvio (angl. slice) jungiamumo pokyčiais, kuriais nustatomas įvykis (angl. event). Toks įvykis paprastai vadinamas kritiniu tašku (angl. critical point), ir jis taikomas įvairiose maršruto planavimo metodikose. Naudodamas kritinius taškus robotas gali atlikti zonos padengimą ir kreivose, diskretizuotose aplinkose [(9 pav.)](#fig9).
+
+<a id="fig9"></a>
+<div align="center">
   <img src="https://raw.githubusercontent.com/wiki/jRmx0/Blade/Figs/Fig-8-critical-points-are-points-where-the-connectivity-of-a-slice-changes-ie-they-are-events.png" height="200">
   <br>
-  <b>Pav. 7.</b> Kritiniai taškai yra taškai, kuriuose pasikeičia pjūvio būsena, pvz. iš dviejų pjūvio atkarpų susijungia į vieną [102].
+  <b>Pav. 9.</b> Kritiniai taškai yra taškai, kuriuose pasikeičia pjūvio būsena, pvz. iš dviejų pjūvio atkarpų susijungia į vieną [102].
 </div>
 
 Šį metodą riboja tai, kad naudojama tik viena pjūvio kryptis. Kompleksiškose aplinkose vienos krypties pjūvis, būtų optimalus tik daliai ląstelių, todėl nukenčia bendras rezultatas. Kaip ir trapecinė dekompozicija, šis metodas daro prielaidą, jog kliūtys yra poligoninės, o aplinka iš anksto žinoma, todėl jis priskiriamas prie neprisitaikančių metodų.
 
 #### Iškiloji dekompozicija
+
+
 
 ### Euristikomis grindžiami algoritmai
 
@@ -180,3 +189,7 @@ Užuot naudojus poligonų struktūrą IN ir OUT įvykiams nustatyti, šiame meto
 [103] Li, Y., Chen, H., Er, M. J., & Wang, X. (2011). Coverage path planning for UAVs based on enhanced exact cellular decomposition method. Mechatronics, 21(5), 876-885. Priega: https://doi.org/10.1016/j.mechatronics.2010.10.009. 
 
 [104] Choset, H. (2001). Coverage for robotics–a survey of recent results. Annals of mathematics and artificial intelligence, 31(1), 113-126. Prieiga: https://link.springer.com/content/pdf/10.1023/A:1016639210559.pdf.
+
+[105] Nielsen, L. D., Sung, I., & Nielsen, P. (2019). Convex Decomposition for a Coverage Path Planning for Autonomous Vehicles: Interior Extension of Edges. Sensors, 19(19), 4165. Prieiga: https://doi.org/10.3390/s19194165.
+
+[106] Höffmann, M., Patel, S., & Büskens, C. (2024). Optimal guidance track generation for precision agriculture: A review of coverage path planning techniques. Journal of Field Robotics, 41(3), 823-844. Prieiga: https://doi.org/10.1002/rob.22286.
