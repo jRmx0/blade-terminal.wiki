@@ -196,7 +196,7 @@ Ne visada aplinka žinoma iš anksto ar būna statiška, todėl atsiranda poreik
 
 <a id="fig14"></a>
 <div align="center">
-  <img src="https://raw.githubusercontent.com/wiki/jRmx0/Blade/Figs/Fig-14-B-TWPS-map.png" height="200">
+  <img src="https://raw.githubusercontent.com/wiki/jRmx0/Blade/Figs/Fig-14-B-TWPS-map.png" height="275">
   <br>
   <b>Pav. 14.</b> Žemėlapis su sugeneruotu padengimo keliu ir TWPS maršrutu [113].
 </div>
@@ -205,7 +205,7 @@ Siūlomas algoritmas yra godžios (angl. greedy) strategijos variacija, paremta 
 
 <a id="fig15"></a>
 <div align="center">
-  <img src="https://raw.githubusercontent.com/wiki/jRmx0/Blade/Figs/Fig-15-TWPS-backtracking.png" height="200">
+  <img src="https://raw.githubusercontent.com/wiki/jRmx0/Blade/Figs/Fig-15-TWPS-backtracking.png" height="275">
   <br>
   <b>Pav. 15.</b> Sugeneruotas kelias tarp 2 taškų naudojant TWPS algoritmą [113].
 </div>
