@@ -188,6 +188,30 @@ Trečiajame žingsnyje skaičiavimo laikas auga eksponentiškai dėl visų įman
 
 Iškilosios dekompozicijos metodo modifikacija [105] sugeneruotų daugiakampių apjungimui naudoja algoritmą, kuris, vietoj visų galimų daugiakampių kombinacijų tikrinimo, kuria kiekvieno dydžio *i* junginius tik iš dviejų mažesnių, vienodo dydžio $\frac{i}{2}$ junginių. Tai drastiškai sumažina paieškos erdvę, pagreitina skaičiavimus ir vis tiek duoda beveik optimalius rezultatus, nors kartais praleidžiamos geriausios kombinacijos.
 
+#### Prisitaikantis zonos padengimo kelio planavimas
+
+Ne visada aplinka žinoma iš anksto ar būna statiška, todėl atsiranda poreikis naudoti prisitaikančius (angl. on-line) metodus. Tokie metodai dažnai susidaro iš 2 dalių. Viena dalis atsakinga už zonos padengimą ir oriantacinių (angl. backtracking) taškų žymėjimą, o kita dalis — maršruto paieškai tarp kritinių taškų, kurie susidaro, kai sustabdomas zonos dengimas, ir orientacinių taškų.
+
+[113] pasiūlytas skaičiavimams nebrangus ir efektyvus prisitaikantis zonos padengimo kelio planavimo metodas. Padengimo užduotis atliekama taikant boustrofedoninį judėjimą kartu su efektyvia grįžimo (angl. backtracking) technika [(14 pav.)](#fig14), vadinama dvikrypte artumo paieška (angl. Two-Way Proximity Search, TWPS). 
+
+<a id="fig14"></a>
+<div align="center">
+  <img src="https://raw.githubusercontent.com/wiki/jRmx0/Blade/Figs/Fig-14-B-TWPS-map.png" height="200">
+  <br>
+  <b>Pav. 14.</b> Žemėlapis su sugeneruotu padengimo keliu ir TWPS maršrutu [113].
+</div>
+
+Siūlomas algoritmas yra godžios (angl. greedy) strategijos variacija, paremta Witkowskio algoritmu [114], kuri sugeneruoja trumpiausią įmanomą grįžimo kelią [(15 pav.)](#fig15).
+
+<a id="fig15"></a>
+<div align="center">
+  <img src="https://raw.githubusercontent.com/wiki/jRmx0/Blade/Figs/Fig-15-TWPS-backtracking.png" height="200">
+  <br>
+  <b>Pav. 15.</b> Sugeneruotas kelias tarp 2 taškų naudojant TWPS algoritmą [113].
+</div>
+
+Norint pilnai pritaikyti šį algoritmą aplinkoms su dinamiškomis kliūtimis, reiktų modifikuoti grįžimo algoritmą, kad galėtų rasti maršrutą su pasikeitusiu žemėlapiu.
+
 ## METODINĖ DALIS
 
 ## ĮGYVENDINIMO DALIS
@@ -245,3 +269,7 @@ Iškilosios dekompozicijos metodo modifikacija [105] sugeneruotų daugiakampių 
 [111] Rottmann, N., Denz, R., Bruder, R., & Rueckert, E. (2021, August). A probabilistic approach for complete coverage path planning with low-cost systems. In 2021 European Conference on Mobile Robots (ECMR) (pp. 1-8). IEEE. Prieiga: https://ieeexplore.ieee.org/document/9568847. 
 
 [112] Shah, N., Dey, U., & Nishimiya, K. (2025). End-to-End Framework for Robot Lawnmower Coverage Path Planning using Cellular Decomposition. arXiv preprint arXiv:2506.06028. Prieiga: https://arxiv.org/pdf/2506.06028. 
+
+[113] Khan, A., Noreen, I., Ryu, H., Doh, N. L., & Habib, Z. (2017). Online complete coverage path planning using two-way proximity search. Intelligent Service Robotics, 10(3), 229-240. Prieiga: https://link.springer.com/article/10.1007/s11370-017-0223-z.
+
+[114] Witkowski, C. M. (1983, August). A parallel processor algorithm for robot route planning. In Proceedings of the Eighth international joint conference on Artificial intelligence-Volume 2 (pp. 827-829). Prieiga: https://www.ijcai.org/Proceedings/83-2/Papers/055.pdf. 
