@@ -22,7 +22,7 @@ Praktikos uždaviniai:
 
 ## ANALITINĖ DALIS
 
-Mokomosios praktikos metu siekiama sukurti simuliacinę aplinką, skirtą tirti bei testuoti zonos padengimo kelio planavimo (angl. Coverage Path Planning, CPP) algoritmus. Zonos padengimo kelio planavimo (toliau — ZPKP) algoritmų tikslas — nustatyti maršrutą, kurį robotas sekdamas padengtų visą tikslinę sritį (angl. Area of Interest), vengdamas kliūčių. Ši užduotis yra esminė daugelyje robotikos taikymų [11], tokių kaip valymas [1], žolės pjovimas [3], konstrukcijų inspektavimas [4], žemės ūkis [6] bei stebėjimas [8], įskaitant tyrinėjimą, žemėlapių braižymą, paiešką ir gelbėjimą [9].
+Mokomosios praktikos metu siekiama sukurti simuliacinę aplinką, skirtą tirti bei testuoti zonos padengimo kelio planavimo (angl. Coverage Path Planning, CPP) algoritmus. Zonos padengimo kelio planavimo (toliau — ZPKP) algoritmų tikslas — nustatyti maršrutą, kurį robotas sekdamas padengtų visą tikslinę sritį (angl. Area of Interest), vengdamas kliūčių. Ši užduotis yra esminė daugelyje robotikos taikymų [109], tokių kaip valymas [1], žolės pjovimas [3], konstrukcijų inspektavimas [4], žemės ūkis [6] bei stebėjimas [8], įskaitant tyrinėjimą, žemėlapių braižymą, paiešką ir gelbėjimą [9].
 
 Viename iš ankstyviausių darbų apie ZPKP [13] buvo apibrėžti reikalavimai, kuriuos robotas turi įvykdyti, kad padengimo užduotis būtų atlikta. Šie reikalavimai aprašyti dvimatei aplinkai, tačiau tie patys kriterijai taikomi ir kitiems padengimo scenarijams:
 
@@ -56,7 +56,7 @@ ZPKP algoritmai skirstomi į klasikinius (garantuojančius visišką padengimą 
 
 Vieni iš pirmųjų darbų, susijusių su darbinės zonos padengimu [12], naudojo maršrutą, kuris būdavo iš anksto užprogramuojamas robote. Jame nebuvo naudojamas algoritmas, kuris sugeneruotų padengimo kelią — maršrutas buvo įrašomas rankiniu būdu. Tam, kad būtų palengvintas kelio įrašymas, buvo naudojami maršruto šablonai, tačiau jie nebuvo tinkami tais atvejais, kai darbinis plotas turėjo kliūčių, kurių reikėdavo vengti.
 
-Kitas paprastas būdas — atsitiktinis maršrutas. Tam tikrais atvejais tai gali būti tinkamas problemos sprendimo būdas. Jei grindys ilgą laiką valomos atsitiktine tvarka, jos turėtų būti švarios. Privalumas tas, kad tokios sistemos įgyvendinimas nėra sudėtingas — nereikia sudėtingų lokalizacijos jutiklių ir brangių skaičiavimo resursų. Tačiau dengiant dideles teritorijas, ypač povandenines ar oro, elektros energijos ir laiko sąnaudos būtų per didelės. Todėl praktikoje dažniausiai taikomi labiau struktūruoti metodai, kurie leidžia sistemingai padengti visą aplinką.
+Kitas paprastas būdas — atsitiktinis maršrutas [111]. Tam tikrais atvejais tai gali būti tinkamas problemos sprendimo būdas. Jei grindys ilgą laiką valomos atsitiktine tvarka, jos turėtų būti švarios. Privalumas tas, kad tokios sistemos įgyvendinimas nėra sudėtingas — nereikia sudėtingų lokalizacijos jutiklių ir brangių skaičiavimo resursų. Tačiau dengiant dideles teritorijas, ypač povandenines ar oro, elektros energijos ir laiko sąnaudos būtų per didelės. Todėl praktikoje dažniausiai taikomi labiau struktūrizuoti metodai, kurie leidžia sistemingai padengti visą aplinką.
 
 ### Klasikiniai algoritmai
 
@@ -85,7 +85,7 @@ Toliau bus aptariami skirtingi dekompozicijos metodai. Trapecinė dekompozicija 
 
 #### Trapecinė dekompozicija
 
-Trapecinės dekompozicijos metodas remiasi tuo, kad vertikali linija, vadinama pjūviu (angl. slice), braukiama iš kairės į dešinę per apribotą aplinką, kurioje yra poligoninių kliūčių. Ląstelės formuojamos atliekant atidarymo ir uždarymo operacijų seką, kurios įvyksta, kai pjūvis susiduria su įvykiu, t. y. kai pjūvis kerta poligono viršūnę. Yra trys įvykių tipai: IN, OUT ir MIDDLE. IN įvykio metu esama ląstelė uždaroma (taip užbaigiama jos konstrukcija) ir atidaromos dvi naujos ląstelės (taip pradedama jų konstrukcija) [(4 pav.)](#fig4). OUT įvykis yra atvirkščias: dvi ląstelės uždaromos, o viena nauja atidaroma [(5 pav.)](#fig5). IN įvykį galima suvokti kaip vienos ląstelės suskaidymą į dvi, o OUT įvykį — kaip dviejų ląstelių susijungimą į vieną. MIDDLE įvykio metu esama ląstelė uždaroma ir suformuojama nauja. Šių operacijų rezultatas — apribota aplinka, suskaidyta į trapecines ląsteles.
+Trapecinės dekompozicijos metodas [110] remiasi tuo, kad vertikali linija, vadinama pjūviu (angl. slice), braukiama iš kairės į dešinę per apribotą aplinką, kurioje yra poligoninių kliūčių. Ląstelės formuojamos atliekant atidarymo ir uždarymo operacijų seką, kurios įvyksta, kai pjūvis susiduria su įvykiu, t. y. kai pjūvis kerta poligono viršūnę. Yra trys įvykių tipai: IN, OUT ir MIDDLE. IN įvykio metu esama ląstelė uždaroma (taip užbaigiama jos konstrukcija) ir atidaromos dvi naujos ląstelės (taip pradedama jų konstrukcija) [(4 pav.)](#fig4). OUT įvykis yra atvirkščias: dvi ląstelės uždaromos, o viena nauja atidaroma [(5 pav.)](#fig5). IN įvykį galima suvokti kaip vienos ląstelės suskaidymą į dvi, o OUT įvykį — kaip dviejų ląstelių susijungimą į vieną. MIDDLE įvykio metu esama ląstelė uždaroma ir suformuojama nauja. Šių operacijų rezultatas — apribota aplinka, suskaidyta į trapecines ląsteles.
 
 <a id="fig4"></a>
 <div align="center">
@@ -119,7 +119,9 @@ Trapecinės dekompozicijos metodui būdinga tai, kad dėl pilno aprėpties užti
 
 #### Bustrofedono dekompozicija
 
-Bustrofedono ląstelinė dekompozicija yra trapecinės dekompozicijos patobulinimas, sukurtas siekiant sumažinti perteklinių ilginio judesių skaičių. Visos ląstelės tarp IN ir OUT įvykių sujungiamos į vieną ląstelę. Palyginus trapecinę dekompoziciją [(7 pav.)](#fig7) paveiksle su Bustrofedono dekompozicija [(8 pav.)](#fig8) paveiksle, matyti kad Bastrofedono dekompozicija turi mažesnį ląstelių skaičių.
+Bustrofedono ląstelinė dekompozicija yra trapecinės dekompozicijos patobulinimas, sukurtas siekiant sumažinti perteklinių išilginių judesių skaičių. Kaip ir trapecinė dekompozicija, šis metodas daro prielaidą, jog kliūtys yra poligoninės, o aplinka iš anksto žinoma, todėl jis priskiriamas prie neprisitaikančių metodų. 
+
+Visos ląstelės tarp IN ir OUT įvykių sujungiamos į vieną ląstelę. Palyginus trapecinę dekompoziciją [(7 pav.)](#fig7) paveiksle su Bustrofedono dekompozicija [(8 pav.)](#fig8) paveiksle, matyti kad Bastrofedono dekompozicija turi mažesnį ląstelių skaičių.
 
 <a id="fig8"></a>
 <div align="center">
@@ -137,7 +139,14 @@ Užuot naudojus poligonų struktūrą IN ir OUT įvykiams nustatyti, šiame meto
   <b>Pav. 9.</b> Kritiniai taškai yra taškai, kuriuose pasikeičia pjūvio būsena, pvz. iš dviejų pjūvio atkarpų susijungia į vieną [102].
 </div>
 
-Šį metodą riboja tai, kad naudojama tik viena pjūvio kryptis. Kompleksiškose aplinkose vienos krypties pjūvis, būtų optimalus tik daliai ląstelių, todėl nukenčia bendras rezultatas. Kaip ir trapecinė dekompozicija, šis metodas daro prielaidą, jog kliūtys yra poligoninės, o aplinka iš anksto žinoma, todėl jis priskiriamas prie neprisitaikančių metodų.
+Šį metodą riboja tai, kad naudojama tik viena pjūvio kryptis. Kompleksiškose aplinkose vienos krypties pjūvis, būtų optimalus tik daliai ląstelių, todėl nukenčia bendras rezultatas. Rezultatui pagerinti yra atliekama metodo modifikacija [112], kuri parenka optimalų pjūvio tiesės kampą, minimizuojant dengiamąjį plotą dalijančių ląstelių skaičių ir atliekant gautų ląstelių apjugimą [(10 pav.)](#fig10), kas leidžia sumažinti persidengiančio kelio ilgį.
+
+<a id="fig10"></a>
+<div align="center">
+  <img src="https://raw.githubusercontent.com/wiki/jRmx0/Blade/Figs/Fig-13-Optimized-cellular-decomposition.png" height="200">
+  <br>
+  <b>Pav. 10.</b> (a) Zona su kliūtimis, žalia spalva pažymėtas dengiamas plotas, juoda — kliūtys, (b) Dengiamas plotas padalintas į 12 ląstelių, naudojant 36° pjūvio kryptį, (c) galutinis rezultatas po ląstelių apjungimo į 5 dalis [112].
+</div>
 
 Bendrai, pjūviu pagrįstos dekompozicijos metodai turi pritaikymo apribojimą. Jie nepritaikyti situacijoms, kai daugiau nei viena viršūnė kerta pjūvio tiesę, todėl visos viršūnės turi būti unikalios pjūvio krypties atžvilgiu. Kai aplinka sudaryta iš sudėtingų daugiakampių, tai pasunkina optimalios kripties paiešką, nes ne visos kryptys gali būti naudojamos. 
 
@@ -146,29 +155,29 @@ Bendrai, pjūviu pagrįstos dekompozicijos metodai turi pritaikymo apribojimą. 
 Iškiliosios dekompozicijos metodas [105] išvengia pjūvio tiesės apribojimų, atliekant dekompoziciją pagal aplinkos geometriją. Algoritmas susideda iš keturių žingsnių:
 
 1. Nustatomi daugiakampių vidiniai (nukreipti į dengiamą plotą) kampai, viršijantys 180°.
-2. Šiuos kampus sudarančios kraštinės pratęsiamos dengiamame plote tol, kol pasiekia jo ribą arba susiduria su kliūtimi (10 pav.)[#fig10]. Tokiu būdu dengiamasis plotas padalijamas į iškiluosius daugiakampius (daugiakampius, kurių visi vidiniai kampai mažesni nei 180°).
-3. Iš gautų daugiakampių (11 pav.)[#fig11] sukuriamas rinkinys, su visais įmanomais iškilaisiais daugiakampiais, kurie gali būti sudaryti iš daugiakampių gautų antrame žingsnyje.
-4. Išrenkamas toks rinkinio poaibis (12 pav.)[#fig12], kuris padengia visą plotą be persidengimų ir minimizuoja bendrą daugiakampių plotį (angl. width – trumpiausią atstumą tarp dviejų lygiagrečių tiesių, kurios pilnai aprėpia daugiakampį).
-
-<a id="fig10"></a>
-<div align="center">
-  <img src="https://raw.githubusercontent.com/wiki/jRmx0/Blade/Figs/Fig-10-Interior-extension-of-edges.png" height="200">
-  <br>
-  <b>Pav. 10.</b> Kraštinių pratęsimas [105].
-</div>
+2. Šiuos kampus sudarančios kraštinės pratęsiamos dengiamame plote tol, kol pasiekia jo ribą arba susiduria su kliūtimi [(11 pav.)](#fig11). Tokiu būdu dengiamasis plotas padalijamas į iškiluosius daugiakampius (daugiakampius, kurių visi vidiniai kampai mažesni nei 180°).
+3. Iš gautų daugiakampių [(12 pav.)](#fig12) sukuriamas rinkinys, su visais įmanomais iškilaisiais daugiakampiais, kurie gali būti sudaryti iš daugiakampių gautų antrame žingsnyje.
+4. Išrenkamas toks rinkinio poaibis [(13 pav.)](#fig13), kuris padengia visą plotą be persidengimų ir minimizuoja bendrą daugiakampių plotį (angl. width – trumpiausią atstumą tarp dviejų lygiagrečių tiesių, kurios pilnai aprėpia daugiakampį).
 
 <a id="fig11"></a>
 <div align="center">
-  <img src="https://raw.githubusercontent.com/wiki/jRmx0/Blade/Figs/Fig-11-Initial-sub-polygon-set-with-identifiers.png" height="200">
+  <img src="https://raw.githubusercontent.com/wiki/jRmx0/Blade/Figs/Fig-10-Interior-extension-of-edges.png" height="200">
   <br>
-  <b>Pav. 11.</b> Dengiamojo ploto suskaidymas į iškiliuosius daugiakampius [105].
+  <b>Pav. 11.</b> Kraštinių pratęsimas [105].
 </div>
 
 <a id="fig12"></a>
 <div align="center">
+  <img src="https://raw.githubusercontent.com/wiki/jRmx0/Blade/Figs/Fig-11-Initial-sub-polygon-set-with-identifiers.png" height="200">
+  <br>
+  <b>Pav. 12.</b> Dengiamojo ploto suskaidymas į iškiliuosius daugiakampius [105].
+</div>
+
+<a id="fig13"></a>
+<div align="center">
   <img src="https://raw.githubusercontent.com/wiki/jRmx0/Blade/Figs/Fig-12-Final-solution-of-the proposed-method.png" height="200">
   <br>
-  <b>Pav. 12.</b> Galutinis rezultatas, radus optimalų apjungtų daugiakampių poaibį [105].
+  <b>Pav. 13.</b> Galutinis rezultatas, radus optimalų apjungtų daugiakampių poaibį [105].
 </div>
 
 Trečiajame žingsnyje skaičiavimo laikas auga eksponentiškai dėl visų įmanomų kombinacijų tikrinimo. Todėl sudėtingose aplinkose būtina taikyti euristikomis grįstus metodus.
@@ -177,7 +186,7 @@ Trečiajame žingsnyje skaičiavimo laikas auga eksponentiškai dėl visų įman
 
 #### Iškiloji dekompozicija
 
-Iškilosios dekompozicijos metodas sugeneruotų daugiakampių apjungimui naudoja algoritmą, kuris vietoj visų galimų daugiakampių kombinacijų tikrinimo kuria kiekvieno dydžio *i* junginius tik iš dviejų mažesnių, vienodo dydžio $\frac{i}{2}$ junginių. Tai drastiškai sumažina paieškos erdvę, pagreitina skaičiavimus ir vis tiek duoda beveik optimalius rezultatus, nors kartais praleidžiamos geriausios kombinacijos.
+Iškilosios dekompozicijos metodo modifikacija [105] sugeneruotų daugiakampių apjungimui naudoja algoritmą, kuris, vietoj visų galimų daugiakampių kombinacijų tikrinimo, kuria kiekvieno dydžio *i* junginius tik iš dviejų mažesnių, vienodo dydžio $\frac{i}{2}$ junginių. Tai drastiškai sumažina paieškos erdvę, pagreitina skaičiavimus ir vis tiek duoda beveik optimalius rezultatus, nors kartais praleidžiamos geriausios kombinacijos.
 
 ## METODINĖ DALIS
 
@@ -207,8 +216,6 @@ Iškilosios dekompozicijos metodas sugeneruotų daugiakampių apjungimui naudoja
 
 [10] E. Galceran and M. Carreras, Efficient seabed coverage path planning for ASVs and AUVs, in Proc. IEEE/RSJ Int. Conf. Intell. Robots Syst., Vilamoura, Portugal, Oct. 2012, pp. 8893.
 
-[11] Tan, C. S., Mohd-Mokhtar, R., & Arshad, M. R. (2021). A comprehensive review of coverage path planning in robotics using classical and heuristic algorithms. IEEE Access, 9, 119310-119342.
-
 [12] J. Colegrave and A. Branch. A Case Study of Autonomous Household Vacuum Cleaner. In AIAA/NASA CIRFFSS, 1994.
 
 [13] Z.L.Cao,Y.Huang,E.L.Hall Region filling operations with random obstacle avoidance formobile robotics, Journal of Robotic Systems 5 (2) (1988) 87–102.
@@ -230,3 +237,11 @@ Iškilosios dekompozicijos metodas sugeneruotų daugiakampių apjungimui naudoja
 [107] Jiao, Y. S., Wang, X. M., Chen, H., & Li, Y. (2010, June). Research on the coverage path planning of UAVs for polygon areas. In 2010 5th IEEE Conference on Industrial Electronics and Applications (pp. 1467-1472). IEEE. Prieiga: https://ieeexplore.ieee.org/abstract/document/5514816.
 
 [108] Li, Y., Chen, H., Er, M. J., & Wang, X. (2011). Coverage path planning for UAVs based on enhanced exact cellular decomposition method. Mechatronics, 21(5), 876-885. Prieiga: https://doi.org/10.1016/j.mechatronics.2010.10.009. 
+
+[109] Tan, C. S., Mohd-Mokhtar, R., & Arshad, M. R. (2021). A comprehensive review of coverage path planning in robotics using classical and heuristic algorithms. IEEE Access, 9, 119310-119342. Prieiga: https://ieeexplore.ieee.org/stamp/stamp.jsp?arnumber=9523743.
+
+[110] Latombe, J. C. (2012). Robot motion planning (Vol. 124). Springer Science & Business Media. Prieiga: https://books.google.lt/books?hl=en&lr=&id=nQ7aBwAAQBAJ&oi=fnd&pg=PR9&dq=Robot+Motion+Planning+Jean&ots=7qmXj1kKc4&sig=VyJalPUXJ9_jF8_vMQUiVXnQf0I&redir_esc=y#v=onepage&q=Robot%20Motion%20Planning%20Jean&f=false. 
+
+[111] Rottmann, N., Denz, R., Bruder, R., & Rueckert, E. (2021, August). A probabilistic approach for complete coverage path planning with low-cost systems. In 2021 European Conference on Mobile Robots (ECMR) (pp. 1-8). IEEE. Prieiga: https://ieeexplore.ieee.org/document/9568847. 
+
+[112] Shah, N., Dey, U., & Nishimiya, K. (2025). End-to-End Framework for Robot Lawnmower Coverage Path Planning using Cellular Decomposition. arXiv preprint arXiv:2506.06028. Prieiga: https://arxiv.org/pdf/2506.06028. 
