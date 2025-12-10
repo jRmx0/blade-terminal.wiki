@@ -12,7 +12,7 @@ Mokomosios praktikos tikslas — suprojektuoti, sukurti ir įdiegti internetinę
 
 Praktikos uždaviniai:
 1. Egzistuojančių [ZPKP](Santrupų-ir-terminų-žodynas#zpkp) algoritmų analizė.
-2. Funkcinių ir nefunkcinių reikalavimų identifikavimas.
+2. Funkcinių ir nefunkcinių reikalavimų identifikavimas ir aprašymas.
 3. Internetinės sąsajos:
    1. Dizaino kūrimas. 
    2. Projektavimas.
