@@ -56,7 +56,7 @@
 \addto\captionslithuanian{%
   \renewcommand{\refname}{Šaltiniai}
 }
-\graphicspath{{images/}}
+\graphicspath{{images/}{figs/}}
 \usepackage{longtable}
 
 \usepackage{makecell}
@@ -81,10 +81,10 @@
 
 \vskip 90pt
 \begin{center}
-    {\bf \LARGE Darbo pavadinimas}
+    {\bf \LARGE Zonos padengimo kelio planavimo simuliacinės įrangos internetinės sąsajos projektavimas, kūrimas ir diegimas}
 \end{center}
 \vskip 20pt
-\centerline{\bf \Large \textbf{Darbo tipas}}    % Baigiamasis magistro darbas  /  Baigiamasis bakalauro darbas / Kursinis darbas
+\centerline{\bf \Large \textbf{Mokomosios praktikos ataskaita}}
 
 
 \bigskip
@@ -105,23 +105,336 @@
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 \selectlanguage{lithuanian}
 
+\section{Įvadas}
 
+Šioje ataskaitoje aprašomi mokomosios praktikos, atliktos Vilniaus universiteto Duomenų mokslo ir skaitmeninių technologijų institute, iškelti tikslai, atlikti uždaviniai ir gauti rezultatai.
+
+\subsection{Tikslas}
+
+Mokomosios praktikos tikslas --- suprojektuoti, sukurti ir įdiegti internetinę sąsają, skirtą vizualiai simuliuoti zonos padengimo kelio planavimo algoritmų veikimą.
+
+\subsection{Uždaviniai}
+
+Praktikos uždaviniai:
+\begin{enumerate}
+    \item Egzistuojančių ZPKP algoritmų analizė.
+    \item Funkcinių ir nefunkcinių reikalavimų identifikavimas ir aprašymas.
+    \item Internetinės sąsajos:
+    \begin{enumerate}
+        \item Dizaino kūrimas.
+        \item Projektavimas.
+        \item Programavimas.
+        \item Testavimas.
+    \end{enumerate}
+    \item Dokumentacijos parengimas.
+\end{enumerate}
+
+\section{Analitinė dalis}
+
+Mokomosios praktikos metu siekiama sukurti simuliacinę aplinką, skirtą tirti bei testuoti zonos padengimo kelio planavimo (angl. Coverage Path Planning, CPP) algoritmus. Zonos padengimo kelio planavimo (toliau --- ZPKP) algoritmų tikslas --- nustatyti maršrutą, kurį robotas sekdamas padengtų visą tikslinę sritį (angl. Area of Interest), vengdamas kliūčių. Ši užduotis yra esminė daugelyje robotikos taikymų \cite{Tan2021}, tokių kaip valymas \cite{Viet2013}, žolės pjovimas \cite{Hameed2017}, konstrukcijų inspektavimas \cite{Galceran2015}, žemės ūkis \cite{Hameed2014} bei stebėjimas \cite{Basilico2015}, įskaitant tyrinėjimą, žemėlapių braižymą, paiešką ir gelbėjimą \cite{Jia2016}.
+
+Viename iš ankstyviausių darbų apie ZPKP \cite{Cao1988} buvo apibrėžti reikalavimai, kuriuos robotas turi įvykdyti, kad padengimo užduotis būtų atlikta. Šie reikalavimai aprašyti dvimatei aplinkai, tačiau tie patys kriterijai taikomi ir kitiems padengimo scenarijams:
+
+\begin{enumerate}
+    \item Robotas turi aplankyti visus tikslinės srities taškus, visiškai ją padengdamas.
+    \item Robotas turi padengti tikslinę sritį be persidengiančių maršrutų.
+    \item Reikalinga nepertraukiama ir nuosekli operacija be jokio maršruto pasikartojimo.
+    \item Robotas turi išvengti visų kliūčių.
+    \item Turi būti naudojamos paprastos judėjimo trajektorijos (pvz., tiesios linijos ar apskritimai), kad būtų paprastesnis roboto valdymas.
+    \item Esamomis sąlygomis pageidaujamas „optimalus“ maršrutas.
+\end{enumerate}
+
+Tačiau ne visada įmanoma tenkinti visas šias sąlygas sudėtingose aplinkose, todėl kartais tenka taikyti prioritetinį vertinimą.
+
+Pagal padengimo užduoties reikalavimus galima išskirti kokybinius rodiklius, kuriais būtų galima įvertinti ZPKP algoritmus:
+
+\begin{enumerate}
+    \item Tikslinės srities padengimas.
+    \item Maršruto persidengimas.
+    \item Posūkių skaičius.
+    \item Maršruto vykdymo laikas.
+    \item Energijos sunaudojimas.
+\end{enumerate}
+
+Pagal \cite{Li2011a,Hoffmann2024}, norint sugeneruoti optimalų maršrutą, ypač bepiločiams orlaiviams (angl. UAV --- Unmanned Aerial Vehicle), dažniausiai minimizuojamas posūkių (brangios judėjimo operacijos, dėl kurių robotui reikia stabdyti ir akseleruoti) skaičius. Tai leidžia sumažinti bendrą maršruto ilgį, o taip ir vykdymo laiką bei energijos sąnaudas, nesumažinant tikslinės srities padengimo.
+
+ZPKP algoritmai skirstomi į klasikinius (garantuojančius visišką padengimą, \ref{fig:cellular-classes}~a dalis) ir euristinius (ieškančius pakankamai gero sprendimo greičiau, \ref{fig:cellular-classes}~b dalis). Nepriklausomai nuo to, pagal klasifikaciją, kurią pasiūlė Choset \cite{Choset2001}, algoritmai gali būti skirstomi į neprisitaikančius (angl. off-line) arba prisitaikančius (angl. on-line). Neprisitaikantys algoritmai remiasi tik stacionaria informacija, o aplinka laikoma iš anksto žinoma. Tačiau prielaida, kad aplinka visiškai žinoma iš anksto, daugelyje scenarijų gali būti nerealistiška. Tuo tarpu prisitaikantys algoritmai nesiremia išankstinėmis žiniomis apie aprėpiamą aplinką ir naudoja realaus laiko jutiklių matavimus, kad padengtų tikslinę sritį. Todėl šie algoritmai dar vadinami jutikliais pagrįstais padengimo algoritmais (angl. sensor-based coverage algorithms).
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.85\textwidth]{cellular-classes}
+    \caption{Dvi pagrindinės ląstelinės dekompozicijos klasės: a) --- aproksimuota, b) --- tiksli \cite{Hoffmann2024}.}
+    \label{fig:cellular-classes}
+\end{figure}
+
+Vieni iš pirmųjų darbų, susijusių su darbinės zonos padengimu \cite{Colegrave1994}, naudojo maršrutą, kuris būdavo iš anksto užprogramuojamas robote. Jame nebuvo naudojamas algoritmas, kuris sugeneruotų padengimo kelią --- maršrutas buvo įrašomas rankiniu būdu. Tam, kad būtų palengvintas kelio įrašymas, buvo naudojami maršruto šablonai, tačiau jie nebuvo tinkami tais atvejais, kai darbinis plotas turėjo kliūčių, kurių reikėdavo vengti.
+
+Kitas paprastas būdas --- atsitiktinis maršrutas \cite{Rottmann2021}. Tam tikrais atvejais tai gali būti tinkamas problemos sprendimo būdas. Jei grindys ilgą laiką valomos atsitiktine tvarka, jos turėtų būti švarios. Privalumas tas, kad tokios sistemos įgyvendinimas nėra sudėtingas --- nereikia sudėtingų lokalizacijos jutiklių ir brangių skaičiavimo resursų. Tačiau dengiant dideles teritorijas, ypač povandenines ar oro, elektros energijos ir laiko sąnaudos būtų per didelės. Todėl praktikoje dažniausiai taikomi labiau struktūrizuoti metodai, kurie leidžia sistemingai padengti visą aplinką.
+
+\subsection{Klasikiniai algoritmai}
+
+Klasikiniai tikslūs sritinės dekompozicijos metodai (angl. Classical exact cellular decomposition methods) remiasi geometrine struktūra, kuri yra nesikertančių posričių visuma, sudaranti tikslinę sritį. Kiekviena posritis vadinama ląstele, o ląstelių sąjunga užpildo visą aplinką. Kiekvienoje ląstelėje padengimo maršrutą galima lengvai nustatyti, pavyzdžiui, paprastais judėjimais pirmyn ir atgal (žr. \ref{fig:boustrophedon-path}), todėl padengimo maršruto planavimas sumažinamas iki judėjimo planavimo iš vienos ląstelės į kitą.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.75\textwidth]{boustrophedon-path}
+    \caption{Bustrofedono kelias \cite{Choset1998}.}
+    \label{fig:boustrophedon-path}
+\end{figure}
+
+Dvi ląstelės laikomos gretimomis (angl. adjacent), jei jos turi bendrą ribą. Gretimumo grafas (angl. adjacency graph) gali būti naudojamas ląstelinės dekompozicijos atvaizdavimui: grafo viršūnės žymi ląsteles, o briaunos --- gretimumo ryšius tarp jų (žr. \ref{fig:trapezoidal-graph}). Tikslias ląstelines dekompozicijas galima sudaryti braukiant per erdvę tiesę (pvz., iš kairės į dešinę). Ląstelių ribos formuojamos tada, kai braukiančioji tiesė (angl. sweep line) susiduria su tam tikru įvykiu. Pavyzdžiui, įvykiu gali būti laikoma kliūties ar tikslinės srities viršūnė.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.9\textwidth]{trapezoidal-graph}
+    \caption{Tikslinės srities suskaidymas ląstelėmis ir gretimumo grafo sudarymas naudojant trapecinės dekompozicijos metodą \cite{Galceran2013}.}
+    \label{fig:trapezoidal-graph}
+\end{figure}
+
+Paprastai, algoritmai, paremti tikslios sritinės dekompozicijos metodais, padengimo maršrutą sugeneruoja per 2 žingsnius. Pirmiausia, tikslinė sritis suskaidoma į ląsteles ir dekompozicija išsaugoma kaip gretimumo grafas. Toliau, apskaičiuojama seka per gretimumo grafą, kuri aplanko kiekvieną grafo viršūnę tiksliai vieną kartą. Gauta seka nėra faktinis maršrutas, kiekvienai ląstelei ir keliui tarp ląstelių yra generuojamas atskiras, konkretus maršrutas.
+
+Toliau bus aptariami skirtingi dekompozicijos metodai. Trapecinė dekompozicija (angl. Trapezoidal decomposition) ir bustrofedono dekompozicija (angl. Boustrophedon decomposition), tai du puikiai žinomi neprisitaikantys ląstelinės dekompozicijos metodai, kurie padėjo pagrindus ZPKP uždavinio sprendime. Iškiloji dekompozicija (angl. Convex Decomposition), tai metodas \cite{Nielsen2019}, kurio neriboja braukimo tiesė, nes ląstelės skaidomos pagal vidinių kampų geometriją.
+
+\subsubsection{Trapecinė dekompozicija}
+
+Trapecinės dekompozicijos metodas \cite{Latombe2012} remiasi tuo, kad vertikali linija, vadinama pjūviu (angl. slice), braukiama iš kairės į dešinę per apribotą aplinką, kurioje yra poligoninių kliūčių. Ląstelės formuojamos atliekant atidarymo ir uždarymo operacijų seką, kurios įvyksta, kai pjūvis susiduria su įvykiu, t. y. kai pjūvis kerta poligono viršūnę. Yra trys įvykių tipai: IN, OUT ir MIDDLE. IN įvykio metu esama ląstelė uždaroma (taip užbaigiama jos konstrukcija) ir atidaromos dvi naujos ląstelės (taip pradedama jų konstrukcija) (žr. \ref{fig:in-event}). OUT įvykis yra atvirkščias: dvi ląstelės uždaromos, o viena nauja atidaroma (žr. \ref{fig:out-event}). IN įvykį galima suvokti kaip vienos ląstelės suskaidymą į dvi, o OUT įvykį --- kaip dviejų ląstelių susijungimą į vieną. MIDDLE įvykio metu esama ląstelė uždaroma ir suformuojama nauja. Šių operacijų rezultatas --- apribota aplinka, suskaidyta į trapecines ląsteles.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.65\textwidth]{in-event}
+    \caption{IN įvykis \cite{Choset1998}.}
+    \label{fig:in-event}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.65\textwidth]{out-event}
+    \caption{OUT įvykis \cite{Choset1998}.}
+    \label{fig:out-event}
+\end{figure}
+
+Trapecinės dekompozicijos metodui būdinga tai, kad dėl pilno aprėpties užtikrinimo robotui tenka atlikti daug perteklinių judesių pirmyn ir atgal. Kairėje \ref{fig:fewer-cells} paveikslo pusėje matyti, jog robotui reikia atlikti dar vieną papildomą išilginį judesį, kad padengtų likusią trapecinės ląstelės dalį. Tokį judesį galima laikyti tam tikra „kaina“, leidžiančia garantuoti visos aplinkos išsamų padengimą. Jeigu poligoninės kliūtys ar apribota aplinka turi daug viršūnių, tarp kurių susidaro už robotą mažesni tarpai, tuomet sukuriama daug tarpusavyje nepersidengiančių ląstelių, tačiau roboto aprėptis vis tiek persidengia ir yra perteklinė. Kitas trapecinės dekompozicijos trūkumas yra tas, kad ši technika taikoma tik poligoninėms aplinkoms.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.85\textwidth]{fewer-cells}
+    \caption{Mažiau ląstelių yra geriau \cite{Choset1998}.}
+    \label{fig:fewer-cells}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.85\textwidth]{trapezoidal-decomp}
+    \caption{Trapecinė dekompozicija \cite{Choset1998}.}
+    \label{fig:trapezoidal-decomp}
+\end{figure}
+
+\subsubsection{Bustrofedono dekompozicija}
+
+Bustrofedono ląstelinė dekompozicija yra trapecinės dekompozicijos patobulinimas, sukurtas siekiant sumažinti perteklinių išilginių judesių skaičių. Kaip ir trapecinė dekompozicija, šis metodas daro prielaidą, jog kliūtys yra poligoninės, o aplinka iš anksto žinoma, todėl jis priskiriamas prie neprisitaikančių metodų.
+
+Visos ląstelės tarp IN ir OUT įvykių sujungiamos į vieną ląstelę. Palyginus trapecinę dekompoziciją (žr. \ref{fig:trapezoidal-decomp}) su bustrofedono dekompozicija (žr. \ref{fig:boustrophedon-decomp}), matyti, kad bustrofedono dekompozicija turi mažesnį ląstelių skaičių.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.85\textwidth]{boustrophedon-decomp}
+    \caption{Bustrofedono dekompozicija \cite{Choset1998}.}
+    \label{fig:boustrophedon-decomp}
+\end{figure}
+
+Užuot naudojus poligonų struktūrą IN ir OUT įvykiams nustatyti, šiame metode remiamasi pjūvio (angl. slice) jungiamumo pokyčiais, kuriais nustatomas įvykis (angl. event). Toks įvykis paprastai vadinamas kritiniu tašku (angl. critical point), ir jis taikomas įvairiose maršruto planavimo metodikose. Naudodamas kritinius taškus robotas gali atlikti zonos padengimą ir kreivose, diskretizuotose aplinkose (žr. \ref{fig:critical-points}).
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.85\textwidth]{critical-points}
+    \caption{Kritiniai taškai yra taškai, kuriuose pasikeičia pjūvio būsena, pvz. iš dviejų pjūvio atkarpų susijungia į vieną \cite{Choset1998}.}
+    \label{fig:critical-points}
+\end{figure}
+
+Šį metodą riboja tai, kad naudojama tik viena pjūvio kryptis. Kompleksiškose aplinkose vienos krypties pjūvis būtų optimalus tik daliai ląstelių, todėl nukenčia bendras rezultatas. Rezultatui pagerinti yra atliekama metodo modifikacija \cite{Shah2025}, kuri parenka optimalų pjūvio tiesės kampą, minimizuojant dengiamąjį plotą dalijančių ląstelių skaičių ir atliekant gautų ląstelių apjungimą (žr. \ref{fig:optimized-cellular-decomp}), kas leidžia sumažinti persidengiančio kelio ilgį.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.9\textwidth]{optimized-cellular-decomp}
+    \caption{Optimizuota ląstelinė dekompozicija: (a) zona su kliūtimis, (b) dengiamas plotas padalintas į 12 ląstelių, (c) galutinis rezultatas po ląstelių apjungimo \cite{Shah2025}.}
+    \label{fig:optimized-cellular-decomp}
+\end{figure}
+
+Bendrai, pjūviu pagrįstos dekompozicijos metodai turi pritaikymo apribojimą. Jie nepritaikyti situacijoms, kai daugiau nei viena viršūnė kerta pjūvio tiesę, todėl visos viršūnės turi būti unikalios pjūvio krypties atžvilgiu. Kai aplinka sudaryta iš sudėtingų daugiakampių, tai pasunkina optimalios krypties paiešką, nes ne visos kryptys gali būti naudojamos.
+
+\subsubsection{Iškiloji dekompozicija}
+
+Iškiliosios dekompozicijos metodas \cite{Nielsen2019} išvengia pjūvio tiesės apribojimų, atliekant dekompoziciją pagal aplinkos geometriją. Algoritmas susideda iš keturių žingsnių:
+
+\begin{enumerate}
+    \item Nustatomi daugiakampių vidiniai (nukreipti į dengiamą plotą) kampai, viršijantys $180^\circ$.
+    \item Šiuos kampus sudarančios kraštinės pratęsiamos dengiamame plote tol, kol pasiekia jo ribą arba susiduria su kliūtimi (žr. \ref{fig:interior-edges}). Tokiu būdu dengiamasis plotas padalijamas į iškiluosius daugiakampius (daugiakampius, kurių visi vidiniai kampai mažesni nei $180^\circ$).
+    \item Iš gautų daugiakampių (žr. \ref{fig:convex-initial-subpolygons}) sukuriamas rinkinys, su visais įmanomais iškilaisiais daugiakampiais, kurie gali būti sudaryti iš daugiakampių, gautų antrame žingsnyje.
+    \item Išrenkamas toks rinkinio poaibis (žr. \ref{fig:convex-result}), kuris padengia visą plotą be persidengimų ir minimizuoja bendrą daugiakampių plotį (angl. width --- trumpiausią atstumą tarp dviejų lygiagrečių tiesių, kurios pilnai aprėpia daugiakampį).
+\end{enumerate}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.85\textwidth]{interior-edges}
+    \caption{Kraštinių pratęsimas \cite{Nielsen2019}.}
+    \label{fig:interior-edges}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.85\textwidth]{convex-initial-subpolygons}
+    \caption{Dengiamojo ploto suskaidymas į iškiliuosius daugiakampius \cite{Nielsen2019}.}
+    \label{fig:convex-initial-subpolygons}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.85\textwidth]{convex-result}
+    \caption{Galutinis rezultatas, radus optimalų apjungtų daugiakampių poaibį \cite{Nielsen2019}.}
+    \label{fig:convex-result}
+\end{figure}
+
+Trečiajame žingsnyje skaičiavimo laikas auga eksponentiškai dėl visų įmanomų kombinacijų tikrinimo. Todėl sudėtingose aplinkose būtina taikyti euristikomis grįstus metodus.
+
+\subsection{Euristikomis grįsti algoritmai}
+
+\subsubsection{Iškiloji dekompozicija}
+
+Iškilosios dekompozicijos metodo modifikacija \cite{Nielsen2019} sugeneruotų daugiakampių apjungimui naudoja algoritmą, kuris, vietoj visų galimų daugiakampių kombinacijų tikrinimo, kuria kiekvieno dydžio $i$ junginius tik iš dviejų mažesnių, vienodo dydžio $\frac{i}{2}$ junginių. Tai drastiškai sumažina paieškos erdvę, pagreitina skaičiavimus ir vis tiek duoda beveik optimalius rezultatus, nors kartais praleidžiamos geriausios kombinacijos.
+
+\subsubsection{Prisitaikantis zonos padengimo kelio planavimas}
+
+Ne visada aplinka žinoma iš anksto ar būna statiška, todėl atsiranda poreikis naudoti prisitaikančius (angl. on-line) metodus. Tokie metodai dažnai susidaro iš 2 dalių. Viena dalis atsakinga už zonos padengimą ir orientacinių (angl. backtracking) taškų žymėjimą, o kita dalis --- maršruto paieškai tarp kritinių taškų, kurie susidaro, kai sustabdomas zonos dengimas, ir orientacinių taškų.
+
+\cite{Khan2017} pasiūlytas skaičiavimams nebrangus ir efektyvus prisitaikantis zonos padengimo kelio planavimo metodas. Padengimo užduotis atliekama taikant bustrofedoninį judėjimą kartu su efektyvia grįžimo (angl. backtracking) technika (žr. \ref{fig:twps-map}), vadinama dvikrypte artumo paieška (angl. Two-Way Proximity Search, TWPS).
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.9\textwidth]{twps-map}
+    \caption{Žemėlapis su sugeneruotu padengimo keliu ir TWPS maršrutu \cite{Khan2017}.}
+    \label{fig:twps-map}
+\end{figure}
+
+Siūlomas algoritmas yra godžios (angl. greedy) strategijos variacija, paremta Witkowskio algoritmu \cite{Witkowski1983}, kuri sugeneruoja trumpiausią įmanomą grįžimo kelią (žr. \ref{fig:twps-backtracking}).
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.9\textwidth]{twps-backtracking}
+    \caption{Sugeneruotas kelias tarp 2 taškų naudojant TWPS algoritmą \cite{Khan2017}.}
+    \label{fig:twps-backtracking}
+\end{figure}
+
+Norint pilnai pritaikyti šį algoritmą aplinkoms su dinamiškomis kliūtimis, reikėtų modifikuoti grįžimo algoritmą, kad galėtų rasti maršrutą su pasikeitusiu žemėlapiu.
+
+\section{Metodinė dalis}
+% TODO
+
+\section{Įgyvendinimo dalis}
+% TODO
+
+\section{Rezultatai ir apibendrinimas}
+% TODO
+
+
+\begin{thebibliography}{99}
+    \bibitem{Viet2013}
+    H. H. Viet, V.-H. Dang, M. N. U. Laskar, and T. Chung, ``BA: An online complete coverage algorithm for cleaning robots,'' \textit{International Journal of Speech Technology}, vol. 39, no. 2, pp. 217--235, Sep. 2013.
+
+    \bibitem{Pham2019}
+    H. V. Pham and T. N. Lam, ``A new method using knowledge reasoning techniques for improving robot performance in coverage path planning,'' \textit{International Journal of Computer Applications in Technology}, vol. 60, no. 1, pp. 57--64, Apr. 2019.
+
+    \bibitem{Hameed2017}
+    I. A. Hameed, ``Coverage path planning software for autonomous robotic lawn mower using Dubins curve,'' in \textit{Proc. IEEE Int. Conf. Real-time Comput. Robot. (RCAR)}, Okinawa, Japan, Jul. 2017, pp. 517--522.
+
+    \bibitem{Galceran2015}
+    E. Galceran, R. Campos, N. Palomeras, D. Ribas, M. Carreras, and P. Ridao, ``Coverage path planning with real-time replanning and surface reconstruction for inspection of three-dimensional underwater structures using autonomous underwater vehicles,'' \textit{Journal of Field Robotics}, vol. 32, no. 7, pp. 952--983, Oct. 2015.
+
+    \bibitem{Peng2020}
+    C. Peng and V. Isler, ``Visual coverage path planning for urban environments,'' \textit{IEEE Robotics and Automation Letters}, vol. 5, no. 4, pp. 5961--5968, Oct. 2020.
+
+    \bibitem{Hameed2014}
+    I. A. Hameed, ``Intelligent coverage path planning for agricultural robots and autonomous machines on three-dimensional terrain,'' \textit{Journal of Intelligent \& Robotic Systems}, vol. 74, nos. 3--4, pp. 965--983, Jun. 2014.
+
+    \bibitem{Wang2019}
+    K. Wang, Z. Meng, L. Wang, Z. Wu, and Z. Wu, ``Practical obstacle avoidance path planning for agriculture UAVs,'' in \textit{Advances and Trends in Artificial Intelligence. From Theory and Practice (Lecture Notes in Computer Science)}, vol. 11606, F. Wotawa et al., Eds. Springer, 2019, pp. 196--203.
+
+    \bibitem{Basilico2015}
+    N. Basilico and S. Carpin, ``Deploying teams of heterogeneous UAVs in cooperative two-level surveillance missions,'' in \textit{Proc. IEEE/RSJ Int. Conf. Intell. Robots Syst. (IROS)}, Hamburg, Germany, Sep. 2015, pp. 610--615.
+
+    \bibitem{Jia2016}
+    D. Jia, M. Wermelinger, R. Diethelm, P. Krusi, and M. Hutter, ``Coverage path planning for legged robots in unknown environments,'' in \textit{Proc. IEEE Int. Symp. Safety, Security, and Rescue Robotics (SSRR)}, Lausanne, Switzerland, Oct. 2016, pp. 68--73.
+
+    \bibitem{Galceran2012}
+    E. Galceran and M. Carreras, ``Efficient seabed coverage path planning for ASVs and AUVs,'' in \textit{Proc. IEEE/RSJ Int. Conf. Intell. Robots Syst.}, Vilamoura, Portugal, Oct. 2012, pp. 88--93.
+
+    \bibitem{Colegrave1994}
+    J. Colegrave and A. Branch, ``A Case Study of Autonomous Household Vacuum Cleaner,'' in \textit{AIAA/NASA CIRFFSS}, 1994.
+
+    \bibitem{Cao1988}
+    Z. L. Cao, Y. Huang, and E. L. Hall, ``Region filling operations with random obstacle avoidance for mobile robotics,'' \textit{Journal of Robotic Systems}, 5(2), pp. 87--102, 1988.
+
+    \bibitem{Palacin2005}
+    J. Palacin, T. Palleja, I. Valganon, R. Pernia, J. Roca, ``Measuring coverage performances of a floor cleaning mobile robot using a vision system,'' in \textit{Proc. IEEE Int. Conf. Robotics and Automation (ICRA)}, 2005, pp. 4236--4241.
+
+    \bibitem{Galceran2013}
+    E. Galceran and M. Carreras, ``A survey on coverage path planning for robotics,'' \textit{Robotics and Autonomous Systems}, 61(12), pp. 1258--1276, 2013. Prieiga: \href{https://doi.org/10.1016/j.robot.2013.09.004}{https://doi.org/10.1016/j.robot.2013.09.004}.
+
+    \bibitem{Choset1998}
+    H. Choset and P. Pignon, ``Coverage path planning: The boustrophedon cellular decomposition,'' in \textit{Field and Service Robotics}, Springer, 1998, pp. 203--209. Prieiga: \href{https://www.ri.cmu.edu/pub_files/pub4/choset_howie_1997_3/choset_howie_1997_3.pdf}{https://www.ri.cmu.edu/pub\_files/pub4/choset\_howie\_1997\_3/choset\_howie\_1997\_3.pdf}.
+
+    \bibitem{Li2011a}
+    Y. Li, H. Chen, M. J. Er, and X. Wang, ``Coverage path planning for UAVs based on enhanced exact cellular decomposition method,'' \textit{Mechatronics}, 21(5), pp. 876--885, 2011. Prieiga: \href{https://doi.org/10.1016/j.mechatronics.2010.10.009}{https://doi.org/10.1016/j.mechatronics.2010.10.009}.
+
+    \bibitem{Choset2001}
+    H. Choset, ``Coverage for robotics---a survey of recent results,'' \textit{Annals of Mathematics and Artificial Intelligence}, 31(1), pp. 113--126, 2001. Prieiga: \href{https://link.springer.com/content/pdf/10.1023/A:1016639210559.pdf}{https://link.springer.com/content/pdf/10.1023/A:1016639210559.pdf}.
+
+    \bibitem{Nielsen2019}
+    L. D. Nielsen, I. Sung, and P. Nielsen, ``Convex Decomposition for a Coverage Path Planning for Autonomous Vehicles: Interior Extension of Edges,'' \textit{Sensors}, 19(19), 4165, 2019. Prieiga: \href{https://doi.org/10.3390/s19194165}{https://doi.org/10.3390/s19194165}.
+
+    \bibitem{Hoffmann2024}
+    M. Höffmann, S. Patel, and C. Büskens, ``Optimal guidance track generation for precision agriculture: A review of coverage path planning techniques,'' \textit{Journal of Field Robotics}, 41(3), pp. 823--844, 2024. Prieiga: \href{https://doi.org/10.1002/rob.22286}{https://doi.org/10.1002/rob.22286}.
+
+    \bibitem{Jiao2010}
+    Y. S. Jiao, X. M. Wang, H. Chen, and Y. Li, ``Research on the coverage path planning of UAVs for polygon areas,'' in \textit{Proc. 2010 5th IEEE Conf. Industrial Electronics and Applications}, 2010, pp. 1467--1472. Prieiga: \href{https://ieeexplore.ieee.org/abstract/document/5514816}{https://ieeexplore.ieee.org/abstract/document/5514816}.
+
+    \bibitem{Li2011b}
+    Y. Li, H. Chen, M. J. Er, and X. Wang, ``Coverage path planning for UAVs based on enhanced exact cellular decomposition method,'' \textit{Mechatronics}, 21(5), pp. 876--885, 2011. Prieiga: \href{https://doi.org/10.1016/j.mechatronics.2010.10.009}{https://doi.org/10.1016/j.mechatronics.2010.10.009}.
+
+    \bibitem{Tan2021}
+    C. S. Tan, R. Mohd-Mokhtar, and M. R. Arshad, ``A comprehensive review of coverage path planning in robotics using classical and heuristic algorithms,'' \textit{IEEE Access}, 9, pp. 119310--119342, 2021. Prieiga: \href{https://ieeexplore.ieee.org/stamp/stamp.jsp?arnumber=9523743}{https://ieeexplore.ieee.org/stamp/stamp.jsp?arnumber=9523743}.
+
+    \bibitem{Latombe2012}
+    J. C. Latombe, \textit{Robot Motion Planning}, vol. 124. Springer Science \& Business Media, 2012. Prieiga: \href{https://books.google.lt/books?hl=en&lr=&id=nQ7aBwAAQBAJ&oi=fnd&pg=PR9&dq=Robot+Motion+Planning+Jean&redir_esc=y}{https://books.google.lt/books?hl=en\&lr=\&id=nQ7aBwAAQBAJ\&oi=fnd\&pg=PR9\&dq=Robot+Motion+Planning+Jean\&redir\_esc=y}.
+
+    \bibitem{Rottmann2021}
+    N. Rottmann, R. Denz, R. Bruder, and E. Rueckert, ``A probabilistic approach for complete coverage path planning with low-cost systems,'' in \textit{Proc. 2021 European Conf. Mobile Robots (ECMR)}, 2021, pp. 1--8. Prieiga: \href{https://ieeexplore.ieee.org/document/9568847}{https://ieeexplore.ieee.org/document/9568847}.
+
+    \bibitem{Shah2025}
+    N. Shah, U. Dey, and K. Nishimiya, ``End-to-End Framework for Robot Lawnmower Coverage Path Planning using Cellular Decomposition,'' \textit{arXiv preprint arXiv:2506.06028}, 2025. Prieiga: \href{https://arxiv.org/pdf/2506.06028}{https://arxiv.org/pdf/2506.06028}.
+
+    \bibitem{Khan2017}
+    A. Khan, I. Noreen, H. Ryu, N. L. Doh, and Z. Habib, ``Online complete coverage path planning using two-way proximity search,'' \textit{Intelligent Service Robotics}, 10(3), pp. 229--240, 2017. Prieiga: \href{https://link.springer.com/article/10.1007/s11370-017-0223-z}{https://link.springer.com/article/10.1007/s11370-017-0223-z}.
+
+    \bibitem{Witkowski1983}
+    C. M. Witkowski, ``A parallel processor algorithm for robot route planning,'' in \textit{Proc. Eighth Int. Joint Conf. on Artificial Intelligence (IJCAI)}, vol. 2, 1983, pp. 827--829. Prieiga: \href{https://www.ijcai.org/Proceedings/83-2/Papers/055.pdf}{https://www.ijcai.org/Proceedings/83-2/Papers/055.pdf}.
+\end{thebibliography}
 
 \end{document}
 
-% Example content
+% Templates for reference
 
-\section{Skyrius}
-
-Skyriaus dalis.
+\begin{figure}[H]
+    \centering
+    \includegraphics[scale=0.45]{images/}
+    \caption{}
+    \label{fig:}
+\end{figure}
 
 Sąrašo pavyzdys:
 \begin{itemize}
     \item Pirmas punktas.
     \item Antras punktas.
 \end{itemize} 
-
-\subsection{Poskyris}
 
 Nuoroda į paveikslą \ref{fig:pavyzdys}.
 Nuoroda į lentelę \ref{tab:paprastos-lentelės-pavyzdys}.
@@ -173,10 +486,3 @@ Nurodo į matematinę nuorodą \eqref{eq:sigmoidinė}.
     Laiko eilučių klasifikavimo mokymo duomenys. \textit{Klaviatūros paspaudimų duomenų rinkinys}. \\
     \href{https://www.cs.cmu.edu/~keystroke/}{https://www.cs.cmu.edu/~keystroke/}
 \end{thebibliography}
-
-\begin{figure}[H]
-    \centering
-    \includegraphics[scale=0.45]{images/}
-    \caption{}
-    \label{fig:}
-\end{figure}
