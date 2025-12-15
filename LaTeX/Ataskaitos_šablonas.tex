@@ -1,0 +1,178 @@
+% --------------- \begin{metodiniai nurodymai} ---------------- %
+% Darbo pavadinimas – tai trumpas užrašas, įvardijantis darbo esmę (paprastai pavadinimas dar turi ir numerį).
+
+% Aiškinamojo teksto „Įvade“ (jo ilgis yra apie vieną puslapį) trumpai pristatoma ta mokslo šaka, kuri tiesiogiai siejasi su darbo tema, pasirinktos temos ryšys su ta mokslo šaka, taip pat pristatoma problema, kurią darbe siekiama spręsti, ir pabaigoje vienu sakiniu aiškiai suformuluojamas darbo tikslas. Darbo tikslą reikėtų rašyti iš naujos eilutės taip: „Šio darbo tikslas yra...
+
+% Darbo tikslas – tai vienas sakinys, kuris nusako, kokia problema sprendžiama ir ko siekiama atliekant darbą.
+
+% Darbo užduotis – tai paprastai keli konkretūs nurodymai, kurių privaloma laikytis atliekant laboratorinį darbą, kad būtų pasiektas darbo tikslas (darbo užduotį paprastai sudaro dėstytojas arba ji pateikiama laboratorinių darbų knygelėje).
+
+% Rašant minėtus skyrius, reikėtų nepamiršti, kad kiekvieno skyriaus pradžioje turėtų būti paaiškinta, kodėl toks skyrius yra, koks jo tikslas, o kiekvieno skyriaus pabaigoje turi būti apibendrinti esminiai skyriaus dalykai. apibendrinimo tekstas yra rašomas iš naujos eilutės ir gali prasidėti, pavyzdžiui, tokiais žodžiais: Taigi… arba Vadinasi… ar pan., o toliau gali būti rašoma … parodyta, kad…, … nustatyta, kad…, … skaičiavimai rodo, kad…, … iš gautų rezultatų matyti, kad… ir t. t. skyriaus rezultatų apibendrinimas – tai ne skyriaus turinio santrauka, o greičiau išplėstinės skyriaus išvados.
+
+% Rezultatų aptarimas – tai laboratorinio darbo dalis, kurioje studentas, atlikęs darbą, analizuoja gautus rezultatus ir priklausomybes, lygina jas su teorinėmis žiniomis, pabrėžia nustatytas ypatingas savybes ir aiškina atlikto eksperimento nesėkmių priežastis.
+
+% Išvados – tai svarbiausius darbo rezultatus apibūdinantys sakiniai, kuriais nusakomas tyrimo objektas, gauti rezultatai ir jie paaiškinami (laboratoriniame darbe paprastai rašoma nuo vienos iki trijų išvadų, viena išvada – vienas sakinys, žr. 18, 19 p.).
+
+% Kiekviena išvada rašoma vienu sakiniu. 
+% Išvadą sudaro dvi dalys: pirma dalis apibūdina objektą, situaciją ir pan., antra dalis apibūdina tai, kas, atlikus tyrimą, gauta naujo, nustatyta, teigiama ir pan. tarp šių dviejų dalių yra skiriamoji dalis. 
+% Mokslinio tyrimo rezultato išvadoje galėtų būti parašyta, kas tirta, kokiu būdu tirta ir po skiriamosios dalies – kas naujo nustatyta. Mokslinio tyrimo išvados pavyzdys: „Tiriant kūno judėjimą, kai jo greičio modulis ir kryptis pastovūs, nustatyta, kad kūną veikianti atstojamoji jėga lygi nuliui.“ Čia frazė „nustatyta, kad“ yra skiriamoji dalis tarp žinomo ir naujo. Jei ginamame darbe yra pasiūlytas naujas metodas, įtaisas ar įrenginys, išvados skiriamoji dalis būtų  besiskiriantis tuo, kad... išvados pavyzdys metodui apibūdinti: „Puslaidininkinio kristalo, vienu metu veikiamo elektriniu ir magnetiniu lauku, tyrimo metodas, besiskiriantis tuo, kad krūvininkų tipui atskirti puslaidininkinis kristalas dar yra papildomai veikiamas akustiniu lauku.“ išvados pavyzdys įtaisui ar įrenginiui apibūdinti: „Tranzistorinis harmoninių virpesių generatorius, besiskiriantis tuo, kad generatoriaus dažniui keisti į rezonatoriaus grandinę jungiamas mikrokontroleriu kuriama įtampa valdomas diodas.“
+
+% ---------------- \end{metodiniai nurodymai} ----------------- %
+
+% -------------------- \begin{VU template} -------------------- %
+%%%%%  Naudokite PDFLATEX, ne LATEX.
+\documentclass[11pt]{article}\usepackage{array}
+%\documentclass[17pt]{extarticle}
+
+%\usepackage{extsizes}
+\usepackage{indentfirst}
+\usepackage[utf8x]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[english,lithuanian]{babel}
+%   USE  pdflatex  to get picture
+\usepackage{amsmath, amsthm, amssymb}
+\usepackage{graphicx}
+\usepackage{setspace}
+\usepackage{verbatim}
+\usepackage[left=3cm,top=2cm,right=1.5cm,bottom=2cm]{geometry}
+ %\textwidth 6.5in
+ %\textheight 9.00in
+
+  \onehalfspacing
+  
+% Author's MACROS
+ \newcommand{\EE}{\mathbb{E}\,} % Mean
+ \newcommand{\ee}{{\mathrm e}}  % nice exponent
+ \newcommand{\dd}{{\mathrm d}}
+ \newcommand{\RR}{\mathbb{R}}
+ %Macros end
+% --------------------- \end{VU template} --------------------- %
+
+% ------------------ \begin{Custom packages} ------------------ %
+\usepackage{caption}
+\usepackage{bm} % Import bm package for bold math symbols
+\usepackage{float}
+\usepackage[hidelinks]{hyperref}
+\addto\captionslithuanian{%
+  \renewcommand{\refname}{Šaltiniai}
+}
+\graphicspath{{images/}}
+\usepackage{longtable}
+
+\usepackage{makecell}
+% ------------------- \end{Custom packages} ------------------- %
+
+\begin{document}
+\selectlanguage{lithuanian}
+
+\begin{titlepage}
+\vskip 20pt
+\begin{center}
+\includegraphics[scale=0.5]{MIF}
+\end{center}
+
+\vskip 20pt
+\centerline{\bf \large \textbf{VILNIAUS UNIVERSITETAS}}
+\bigskip
+\centerline{\large \textbf{MATEMATIKOS IR INFORMATIKOS FAKULTETAS}}
+\bigskip
+\centerline{\large \textbf{INFORMACINIŲ SISTEMŲ INŽINERIJA, BAKALAURO STUDIJOS}}
+
+
+\vskip 90pt
+\begin{center}
+    {\bf \LARGE Darbo pavadinimas}
+\end{center}
+\vskip 20pt
+\centerline{\bf \Large \textbf{Darbo tipas}}    % Baigiamasis magistro darbas  /  Baigiamasis bakalauro darbas / Kursinis darbas
+
+
+\bigskip
+\vskip 50pt
+\hskip 140pt {\Large Autorius: Justas Remeikis}
+
+\hskip 140pt{\Large VU el. p.: justas.remeikis@mif.stud.vu.lt}   % (Studento el. paštas)
+\bigskip
+\vskip 20pt
+
+\hskip 140pt {\Large Darbo vadovas: }% Prof. habil. dr X, Prof. dr. Y, doc. dr. W, Dr. Z)}
+\vskip 60pt
+\vskip 60pt
+\centerline{\large \textbf{Vilnius}}
+\centerline{\large \textbf{2025}}
+\newpage
+\end{titlepage}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\selectlanguage{lithuanian}
+
+\section{Skyrius}
+
+Skyriaus dalis.
+
+Sąrašo pavyzdys:
+\begin{itemize}
+    \item Pirmas punktas.
+    \item Antras punktas.
+\end{itemize} 
+
+\subsection{Poskyris}
+
+Nuoroda į paveikslą \ref{fig:pavyzdys}.
+Nuoroda į lentelę \ref{tab:paprastos-lentelės-pavyzdys}.
+Literatūros citavimas \cite{citavimo-pavyzdys}. 
+Matematinės formulės ir išraiškos $224\times224$, $80:10:10$.
+Nurodo į matematinę nuorodą \eqref{eq:sigmoidinė}.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[scale=0.45]{images/MIF.png}
+    \caption{Pavyzdinis paveikslas}
+    \label{fig:pavyzdys}
+\end{figure}
+
+\begin{table}[H]
+    \centering
+    \caption{Paprastos lentelės pavyzdys}
+    \begin{tabular}{|c|c|}
+        \hline
+        \textbf{Pirma antraštė} & \textbf{Antra antraštė} \\ \hline
+        1 & 2 \\ \hline
+        3 & 4 \\ \hline
+    \end{tabular}
+    \label{tab:paprastos-lentelės-pavyzdys}
+\end{table}
+
+\begin{table}[H]
+    \centering
+    \caption{Sudėtingesnės lentelės pavyzdys}
+    \renewcommand{\arraystretch}{1.2}
+    \begin{tabular}{|c|c|c|}
+        \hline    
+            \textbf{1 row, 1 column} &
+            \textbf{\makecell{1 row\\2 column}} \\
+        \hline
+        2 row, 1 column & \makecell{2 row\\2 column} \\
+        \hline
+    \end{tabular}
+    \label{table:sudėtingesnės-lentelės-pavyzdys}
+\end{table}
+
+\begin{equation}
+    f(a) = \frac{1}{1 + e^{-a}}
+    \label{eq:sigmoidinė}
+\end{equation}
+
+\begin{thebibliography}{9}
+    \bibitem{citavimo-pavyzdys}
+    Laiko eilučių klasifikavimo mokymo duomenys. \textit{Klaviatūros paspaudimų duomenų rinkinys}. \\
+    \href{https://www.cs.cmu.edu/~keystroke/}{https://www.cs.cmu.edu/~keystroke/}
+\end{thebibliography}
+
+\end{document}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[scale=0.45]{images/}
+    \caption{}
+    \label{fig:}
+\end{figure}
