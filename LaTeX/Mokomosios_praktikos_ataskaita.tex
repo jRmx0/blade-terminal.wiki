@@ -111,7 +111,7 @@
 
 \subsection{Tikslas}
 
-Mokomosios praktikos tikslas --- suprojektuoti, sukurti ir įdiegti internetinę sąsają, skirtą vizualiai simuliuoti zonos padengimo kelio planavimo algoritmų veikimą.
+Mokomosios praktikos tikslas — suprojektuoti, sukurti ir įdiegti internetinę sąsają, skirtą vizualiai simuliuoti zonos padengimo kelio planavimo algoritmų veikimą.
 
 \subsection{Uždaviniai}
 
@@ -131,7 +131,7 @@ Praktikos uždaviniai:
 
 \section{Analitinė dalis}
 
-Mokomosios praktikos metu siekiama sukurti simuliacinę aplinką, skirtą tirti bei testuoti zonos padengimo kelio planavimo (angl. Coverage Path Planning, CPP) algoritmus. Zonos padengimo kelio planavimo (toliau --- ZPKP) algoritmų tikslas --- nustatyti maršrutą, kurį robotas sekdamas padengtų visą tikslinę sritį (angl. Area of Interest), vengdamas kliūčių. Ši užduotis yra esminė daugelyje robotikos taikymų \cite{Tan2021}, tokių kaip valymas \cite{Viet2013}, žolės pjovimas \cite{Hameed2017}, konstrukcijų inspektavimas \cite{Galceran2015}, žemės ūkis \cite{Hameed2014} bei stebėjimas \cite{Basilico2015}, įskaitant tyrinėjimą, žemėlapių braižymą, paiešką ir gelbėjimą \cite{Jia2016}.
+Mokomosios praktikos metu siekiama sukurti simuliacinę aplinką, skirtą tirti bei testuoti zonos padengimo kelio planavimo (angl. Coverage Path Planning, CPP) algoritmus. Zonos padengimo kelio planavimo (toliau — ZPKP) algoritmų tikslas — nustatyti maršrutą, kurį robotas sekdamas padengtų visą tikslinę sritį (angl. Area of Interest), vengdamas kliūčių. Ši užduotis yra esminė daugelyje robotikos taikymų \cite{Tan2021}, tokių kaip valymas \cite{Viet2013}, žolės pjovimas \cite{Hameed2017}, konstrukcijų inspektavimas \cite{Galceran2015}, žemės ūkis \cite{Hameed2014} bei stebėjimas \cite{Basilico2015}, įskaitant tyrinėjimą, žemėlapių braižymą, paiešką ir gelbėjimą \cite{Jia2016}.
 
 Viename iš ankstyviausių darbų apie ZPKP \cite{Cao1988} buvo apibrėžti reikalavimai, kuriuos robotas turi įvykdyti, kad padengimo užduotis būtų atlikta. Šie reikalavimai aprašyti dvimatei aplinkai, tačiau tie patys kriterijai taikomi ir kitiems padengimo scenarijams:
 
@@ -156,20 +156,20 @@ Pagal padengimo užduoties reikalavimus galima išskirti kokybinius rodiklius, k
     \item Energijos sunaudojimas.
 \end{enumerate}
 
-Pagal \cite{Li2011a,Hoffmann2024}, norint sugeneruoti optimalų maršrutą, ypač bepiločiams orlaiviams (angl. UAV --- Unmanned Aerial Vehicle), dažniausiai minimizuojamas posūkių (brangios judėjimo operacijos, dėl kurių robotui reikia stabdyti ir akseleruoti) skaičius. Tai leidžia sumažinti bendrą maršruto ilgį, o taip ir vykdymo laiką bei energijos sąnaudas, nesumažinant tikslinės srities padengimo.
+Pagal \cite{Li2011a,Hoffmann2024}, norint sugeneruoti optimalų maršrutą, ypač bepiločiams orlaiviams (angl. UAV — Unmanned Aerial Vehicle), dažniausiai minimizuojamas posūkių (brangios judėjimo operacijos, dėl kurių robotui reikia stabdyti ir akseleruoti) skaičius. Tai leidžia sumažinti bendrą maršruto ilgį, o taip ir vykdymo laiką bei energijos sąnaudas, nesumažinant tikslinės srities padengimo.
 
 ZPKP algoritmai skirstomi į klasikinius (garantuojančius visišką padengimą, \ref{fig:cellular-classes}~a dalis) ir euristinius (ieškančius pakankamai gero sprendimo greičiau, \ref{fig:cellular-classes}~b dalis). Nepriklausomai nuo to, pagal klasifikaciją, kurią pasiūlė Choset \cite{Choset2001}, algoritmai gali būti skirstomi į neprisitaikančius (angl. off-line) arba prisitaikančius (angl. on-line). Neprisitaikantys algoritmai remiasi tik stacionaria informacija, o aplinka laikoma iš anksto žinoma. Tačiau prielaida, kad aplinka visiškai žinoma iš anksto, daugelyje scenarijų gali būti nerealistiška. Tuo tarpu prisitaikantys algoritmai nesiremia išankstinėmis žiniomis apie aprėpiamą aplinką ir naudoja realaus laiko jutiklių matavimus, kad padengtų tikslinę sritį. Todėl šie algoritmai dar vadinami jutikliais pagrįstais padengimo algoritmais (angl. sensor-based coverage algorithms).
 
 \begin{figure}[H]
     \centering
     \includegraphics[width=0.85\textwidth]{cellular-classes}
-    \caption{Dvi pagrindinės ląstelinės dekompozicijos klasės: a) --- aproksimuota, b) --- tiksli \cite{Hoffmann2024}.}
+    \caption{Dvi pagrindinės ląstelinės dekompozicijos klasės: a) — aproksimuota, b) — tiksli \cite{Hoffmann2024}.}
     \label{fig:cellular-classes}
 \end{figure}
 
-Vieni iš pirmųjų darbų, susijusių su darbinės zonos padengimu \cite{Colegrave1994}, naudojo maršrutą, kuris būdavo iš anksto užprogramuojamas robote. Jame nebuvo naudojamas algoritmas, kuris sugeneruotų padengimo kelią --- maršrutas buvo įrašomas rankiniu būdu. Tam, kad būtų palengvintas kelio įrašymas, buvo naudojami maršruto šablonai, tačiau jie nebuvo tinkami tais atvejais, kai darbinis plotas turėjo kliūčių, kurių reikėdavo vengti.
+Vieni iš pirmųjų darbų, susijusių su darbinės zonos padengimu \cite{Colegrave1994}, naudojo maršrutą, kuris būdavo iš anksto užprogramuojamas robote. Jame nebuvo naudojamas algoritmas, kuris sugeneruotų padengimo kelią — maršrutas buvo įrašomas rankiniu būdu. Tam, kad būtų palengvintas kelio įrašymas, buvo naudojami maršruto šablonai, tačiau jie nebuvo tinkami tais atvejais, kai darbinis plotas turėjo kliūčių, kurių reikėdavo vengti.
 
-Kitas paprastas būdas --- atsitiktinis maršrutas \cite{Rottmann2021}. Tam tikrais atvejais tai gali būti tinkamas problemos sprendimo būdas. Jei grindys ilgą laiką valomos atsitiktine tvarka, jos turėtų būti švarios. Privalumas tas, kad tokios sistemos įgyvendinimas nėra sudėtingas --- nereikia sudėtingų lokalizacijos jutiklių ir brangių skaičiavimo resursų. Tačiau dengiant dideles teritorijas, ypač povandenines ar oro, elektros energijos ir laiko sąnaudos būtų per didelės. Todėl praktikoje dažniausiai taikomi labiau struktūrizuoti metodai, kurie leidžia sistemingai padengti visą aplinką.
+Kitas paprastas būdas — atsitiktinis maršrutas \cite{Rottmann2021}. Tam tikrais atvejais tai gali būti tinkamas problemos sprendimo būdas. Jei grindys ilgą laiką valomos atsitiktine tvarka, jos turėtų būti švarios. Privalumas tas, kad tokios sistemos įgyvendinimas nėra sudėtingas — nereikia sudėtingų lokalizacijos jutiklių ir brangių skaičiavimo resursų. Tačiau dengiant dideles teritorijas, ypač povandenines ar oro, elektros energijos ir laiko sąnaudos būtų per didelės. Todėl praktikoje dažniausiai taikomi labiau struktūrizuoti metodai, kurie leidžia sistemingai padengti visą aplinką.
 
 \subsection{Klasikiniai algoritmai}
 
@@ -182,7 +182,7 @@ Klasikiniai tikslūs sritinės dekompozicijos metodai (angl. Classical exact cel
     \label{fig:boustrophedon-path}
 \end{figure}
 
-Dvi ląstelės laikomos gretimomis (angl. adjacent), jei jos turi bendrą ribą. Gretimumo grafas (angl. adjacency graph) gali būti naudojamas ląstelinės dekompozicijos atvaizdavimui: grafo viršūnės žymi ląsteles, o briaunos --- gretimumo ryšius tarp jų (žr. \ref{fig:trapezoidal-graph}). Tikslias ląstelines dekompozicijas galima sudaryti braukiant per erdvę tiesę (pvz., iš kairės į dešinę). Ląstelių ribos formuojamos tada, kai braukiančioji tiesė (angl. sweep line) susiduria su tam tikru įvykiu. Pavyzdžiui, įvykiu gali būti laikoma kliūties ar tikslinės srities viršūnė.
+Dvi ląstelės laikomos gretimomis (angl. adjacent), jei jos turi bendrą ribą. Gretimumo grafas (angl. adjacency graph) gali būti naudojamas ląstelinės dekompozicijos atvaizdavimui: grafo viršūnės žymi ląsteles, o briaunos — gretimumo ryšius tarp jų (žr. \ref{fig:trapezoidal-graph}). Tikslias ląstelines dekompozicijas galima sudaryti braukiant per erdvę tiesę (pvz., iš kairės į dešinę). Ląstelių ribos formuojamos tada, kai braukiančioji tiesė (angl. sweep line) susiduria su tam tikru įvykiu. Pavyzdžiui, įvykiu gali būti laikoma kliūties ar tikslinės srities viršūnė.
 
 \begin{figure}[H]
     \centering
@@ -197,7 +197,7 @@ Toliau bus aptariami skirtingi dekompozicijos metodai. Trapecinė dekompozicija 
 
 \subsubsection{Trapecinė dekompozicija}
 
-Trapecinės dekompozicijos metodas \cite{Latombe2012} remiasi tuo, kad vertikali linija, vadinama pjūviu (angl. slice), braukiama iš kairės į dešinę per apribotą aplinką, kurioje yra poligoninių kliūčių. Ląstelės formuojamos atliekant atidarymo ir uždarymo operacijų seką, kurios įvyksta, kai pjūvis susiduria su įvykiu, t. y. kai pjūvis kerta poligono viršūnę. Yra trys įvykių tipai: IN, OUT ir MIDDLE. IN įvykio metu esama ląstelė uždaroma (taip užbaigiama jos konstrukcija) ir atidaromos dvi naujos ląstelės (taip pradedama jų konstrukcija) (žr. \ref{fig:in-event}). OUT įvykis yra atvirkščias: dvi ląstelės uždaromos, o viena nauja atidaroma (žr. \ref{fig:out-event}). IN įvykį galima suvokti kaip vienos ląstelės suskaidymą į dvi, o OUT įvykį --- kaip dviejų ląstelių susijungimą į vieną. MIDDLE įvykio metu esama ląstelė uždaroma ir suformuojama nauja. Šių operacijų rezultatas --- apribota aplinka, suskaidyta į trapecines ląsteles.
+Trapecinės dekompozicijos metodas \cite{Latombe2012} remiasi tuo, kad vertikali linija, vadinama pjūviu (angl. slice), braukiama iš kairės į dešinę per apribotą aplinką, kurioje yra poligoninių kliūčių. Ląstelės formuojamos atliekant atidarymo ir uždarymo operacijų seką, kurios įvyksta, kai pjūvis susiduria su įvykiu, t. y. kai pjūvis kerta poligono viršūnę. Yra trys įvykių tipai: IN, OUT ir MIDDLE. IN įvykio metu esama ląstelė uždaroma (taip užbaigiama jos konstrukcija) ir atidaromos dvi naujos ląstelės (taip pradedama jų konstrukcija) (žr. \ref{fig:in-event}). OUT įvykis yra atvirkščias: dvi ląstelės uždaromos, o viena nauja atidaroma (žr. \ref{fig:out-event}). IN įvykį galima suvokti kaip vienos ląstelės suskaidymą į dvi, o OUT įvykį — kaip dviejų ląstelių susijungimą į vieną. MIDDLE įvykio metu esama ląstelė uždaroma ir suformuojama nauja. Šių operacijų rezultatas — apribota aplinka, suskaidyta į trapecines ląsteles.
 
 \begin{figure}[H]
     \centering
@@ -270,7 +270,7 @@ Iškiliosios dekompozicijos metodas \cite{Nielsen2019} išvengia pjūvio tiesės
     \item Nustatomi daugiakampių vidiniai (nukreipti į dengiamą plotą) kampai, viršijantys $180^\circ$.
     \item Šiuos kampus sudarančios kraštinės pratęsiamos dengiamame plote tol, kol pasiekia jo ribą arba susiduria su kliūtimi (žr. \ref{fig:interior-edges}). Tokiu būdu dengiamasis plotas padalijamas į iškiluosius daugiakampius (daugiakampius, kurių visi vidiniai kampai mažesni nei $180^\circ$).
     \item Iš gautų daugiakampių (žr. \ref{fig:convex-initial-subpolygons}) sukuriamas rinkinys, su visais įmanomais iškilaisiais daugiakampiais, kurie gali būti sudaryti iš daugiakampių, gautų antrame žingsnyje.
-    \item Išrenkamas toks rinkinio poaibis (žr. \ref{fig:convex-result}), kuris padengia visą plotą be persidengimų ir minimizuoja bendrą daugiakampių plotį (angl. width --- trumpiausią atstumą tarp dviejų lygiagrečių tiesių, kurios pilnai aprėpia daugiakampį).
+    \item Išrenkamas toks rinkinio poaibis (žr. \ref{fig:convex-result}), kuris padengia visą plotą be persidengimų ir minimizuoja bendrą daugiakampių plotį (angl. width — trumpiausią atstumą tarp dviejų lygiagrečių tiesių, kurios pilnai aprėpia daugiakampį).
 \end{enumerate}
 
 \begin{figure}[H]
@@ -304,7 +304,7 @@ Iškilosios dekompozicijos metodo modifikacija \cite{Nielsen2019} sugeneruotų d
 
 \subsubsection{Prisitaikantis zonos padengimo kelio planavimas}
 
-Ne visada aplinka žinoma iš anksto ar būna statiška, todėl atsiranda poreikis naudoti prisitaikančius (angl. on-line) metodus. Tokie metodai dažnai susidaro iš 2 dalių. Viena dalis atsakinga už zonos padengimą ir orientacinių (angl. backtracking) taškų žymėjimą, o kita dalis --- maršruto paieškai tarp kritinių taškų, kurie susidaro, kai sustabdomas zonos dengimas, ir orientacinių taškų.
+Ne visada aplinka žinoma iš anksto ar būna statiška, todėl atsiranda poreikis naudoti prisitaikančius (angl. on-line) metodus. Tokie metodai dažnai susidaro iš 2 dalių. Viena dalis atsakinga už zonos padengimą ir orientacinių (angl. backtracking) taškų žymėjimą, o kita dalis — maršruto paieškai tarp kritinių taškų, kurie susidaro, kai sustabdomas zonos dengimas, ir orientacinių taškų.
 
 \cite{Khan2017} pasiūlytas skaičiavimams nebrangus ir efektyvus prisitaikantis zonos padengimo kelio planavimo metodas. Padengimo užduotis atliekama taikant bustrofedoninį judėjimą kartu su efektyvia grįžimo (angl. backtracking) technika (žr. \ref{fig:twps-map}), vadinama dvikrypte artumo paieška (angl. Two-Way Proximity Search, TWPS).
 
